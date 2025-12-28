@@ -8,12 +8,14 @@ import {
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
+  Area,
+  AreaChart,
 } from 'recharts';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { X, Plus, Globe, TrendingUp, Wallet, DollarSign, Calendar } from 'lucide-react';
+import { X, Plus, Globe, TrendingUp, Wallet, DollarSign, Calendar, Sparkles } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import {
   DropdownMenu,
@@ -199,12 +201,20 @@ function App() {
   }, [periods, oneTimeInvestments, initialCapital]);
 
   return (
-    <div className="min-h-screen bg-white" data-testid="pac-calculator-app">
-      <div className="max-w-6xl mx-auto px-6 py-8">
-        {/* Header */}
+    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50" data-testid="pac-calculator-app">
+      {/* Animated background pattern */}
+      <div className="fixed inset-0 opacity-30 pointer-events-none">
+        <div className="absolute inset-0 bg-grid-pattern animate-grid"></div>
+      </div>
+
+      <div className="relative max-w-6xl mx-auto px-6 py-8">
+        {/* Header with gradient */}
         <div className="flex justify-between items-center mb-12">
-          <div>
-            <h1 className="text-3xl font-semibold text-gray-900" data-testid="app-title">
+          <div className="flex items-center gap-3">
+            <div className="p-3 bg-gradient-to-br from-emerald-400 to-teal-500 rounded-2xl shadow-lg animate-bounce-subtle">
+              <Sparkles className="h-6 w-6 text-white" />
+            </div>
+            <h1 className="text-4xl font-bold bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 bg-clip-text text-transparent" data-testid="app-title">
               {t('appTitle')}
             </h1>
           </div>
@@ -212,15 +222,15 @@ function App() {
             <Button
               onClick={() => setShowSidebar(!showSidebar)}
               variant="outline"
-              className="border-2 border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300 rounded-lg shadow-sm hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
+              className="border-2 border-emerald-200 text-emerald-700 hover:bg-emerald-50 hover:border-emerald-300 rounded-xl shadow-sm hover:shadow-md hover:scale-105 active:scale-95 transition-all duration-200"
               data-testid="load-plan-btn"
             >
               {t('load')}
             </Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="sm" className="border border-gray-200 rounded-lg" data-testid="language-selector">
-                  <Globe className="h-4 w-4 text-gray-400 mr-2" />
+                <Button variant="outline" size="sm" className="border-2 border-gray-200 rounded-xl shadow-sm hover:shadow-md" data-testid="language-selector">
+                  <Globe className="h-4 w-4 text-emerald-600 mr-2" />
                   <span className="text-base">{languages.find(l => l.code === language)?.flag}</span>
                 </Button>
               </DropdownMenuTrigger>
@@ -241,173 +251,188 @@ function App() {
           </div>
         </div>
 
-        {/* Initial Capital - Centro, grande, focus immediato */}
+        {/* Initial Capital with gradient border */}
         <div className="mb-12 max-w-md mx-auto">
-          <Label className="block text-center text-xs uppercase tracking-wider text-gray-400 font-light mb-3">
+          <Label className="block text-center text-xs uppercase tracking-wider text-emerald-600 font-semibold mb-3">
             Capitale Iniziale
           </Label>
-          <div className="relative">
-            <span className="absolute left-6 top-1/2 -translate-y-1/2 text-3xl text-gray-400">€</span>
-            <Input
-              type="number"
-              value={initialCapital}
-              onChange={(e) => setInitialCapital(parseFloat(e.target.value) || 0)}
-              className="text-center text-4xl font-bold h-20 border-2 border-gray-200 rounded-xl focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100"
-              placeholder="0"
-              autoFocus
-              data-testid="initial-capital-input"
-            />
+          <div className="relative group">
+            <div className="absolute -inset-1 bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 rounded-2xl opacity-30 group-hover:opacity-50 blur transition-all duration-300"></div>
+            <div className="relative">
+              <span className="absolute left-6 top-1/2 -translate-y-1/2 text-3xl text-emerald-600">€</span>
+              <Input
+                type="number"
+                value={initialCapital}
+                onChange={(e) => setInitialCapital(parseFloat(e.target.value) || 0)}
+                className="text-center text-4xl font-bold h-20 border-2 border-emerald-300 rounded-2xl focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 bg-white shadow-lg"
+                placeholder="0"
+                autoFocus
+                data-testid="initial-capital-input"
+              />
+            </div>
           </div>
         </div>
 
-        {/* Summary Cards - 4 carte */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
-          <Card className="border border-gray-100 rounded-xl shadow-sm hover:shadow-md transition-shadow" data-testid="final-capital">
-            <CardContent className="pt-6 pb-6">
+        {/* Summary Cards with gradients and animations */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+          <Card className="border-0 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 bg-gradient-to-br from-emerald-500 to-teal-600 text-white overflow-hidden" data-testid="final-capital">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mr-16 -mt-16"></div>
+            <CardContent className="pt-6 pb-6 relative">
               <div className="flex items-start justify-between mb-3">
-                <div className="p-2 bg-emerald-50 rounded-lg">
-                  <TrendingUp className="h-5 w-5 text-emerald-600" />
+                <div className="p-2.5 bg-white/20 backdrop-blur-sm rounded-xl">
+                  <TrendingUp className="h-6 w-6 text-white" />
                 </div>
               </div>
-              <p className="text-xs uppercase tracking-wide text-gray-400 font-light mb-2">{t('finalCapital')}</p>
-              <p className="text-2xl font-bold text-gray-900">€{summary.finalCapital}</p>
+              <p className="text-xs uppercase tracking-wide text-emerald-100 font-medium mb-2">{t('finalCapital')}</p>
+              <p className="text-3xl font-bold text-white">€{summary.finalCapital}</p>
             </CardContent>
           </Card>
 
-          <Card className="border border-gray-100 rounded-xl shadow-sm hover:shadow-md transition-shadow" data-testid="total-invested">
-            <CardContent className="pt-6 pb-6">
+          <Card className="border-0 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 bg-gradient-to-br from-blue-500 to-indigo-600 text-white overflow-hidden" data-testid="total-invested">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mr-16 -mt-16"></div>
+            <CardContent className="pt-6 pb-6 relative">
               <div className="flex items-start justify-between mb-3">
-                <div className="p-2 bg-gray-50 rounded-lg">
-                  <Wallet className="h-5 w-5 text-gray-600" />
+                <div className="p-2.5 bg-white/20 backdrop-blur-sm rounded-xl">
+                  <Wallet className="h-6 w-6 text-white" />
                 </div>
               </div>
-              <p className="text-xs uppercase tracking-wide text-gray-400 font-light mb-2">{t('totalInvested')}</p>
-              <p className="text-2xl font-bold text-gray-900">€{summary.totalInvested}</p>
+              <p className="text-xs uppercase tracking-wide text-blue-100 font-medium mb-2">{t('totalInvested')}</p>
+              <p className="text-3xl font-bold text-white">€{summary.totalInvested}</p>
             </CardContent>
           </Card>
 
-          <Card className="border border-gray-100 rounded-xl shadow-sm hover:shadow-md transition-shadow" data-testid="total-interest">
-            <CardContent className="pt-6 pb-6">
+          <Card className="border-0 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 bg-gradient-to-br from-purple-500 to-pink-600 text-white overflow-hidden" data-testid="total-interest">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mr-16 -mt-16"></div>
+            <CardContent className="pt-6 pb-6 relative">
               <div className="flex items-start justify-between mb-3">
-                <div className="p-2 bg-emerald-50 rounded-lg">
-                  <DollarSign className="h-5 w-5 text-emerald-600" />
+                <div className="p-2.5 bg-white/20 backdrop-blur-sm rounded-xl">
+                  <DollarSign className="h-6 w-6 text-white" />
                 </div>
               </div>
-              <p className="text-xs uppercase tracking-wide text-gray-400 font-light mb-2">{t('interestEarned')}</p>
-              <p className="text-2xl font-bold text-emerald-600">€{summary.totalInterest}</p>
+              <p className="text-xs uppercase tracking-wide text-purple-100 font-medium mb-2">{t('interestEarned')}</p>
+              <p className="text-3xl font-bold text-white">€{summary.totalInterest}</p>
             </CardContent>
           </Card>
 
-          <Card className="border border-gray-100 rounded-xl shadow-sm hover:shadow-md transition-shadow" data-testid="total-duration">
-            <CardContent className="pt-6 pb-6">
+          <Card className="border-0 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 bg-gradient-to-br from-orange-500 to-red-600 text-white overflow-hidden" data-testid="total-duration">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mr-16 -mt-16"></div>
+            <CardContent className="pt-6 pb-6 relative">
               <div className="flex items-start justify-between mb-3">
-                <div className="p-2 bg-gray-50 rounded-lg">
-                  <Calendar className="h-5 w-5 text-gray-600" />
+                <div className="p-2.5 bg-white/20 backdrop-blur-sm rounded-xl">
+                  <Calendar className="h-6 w-6 text-white" />
                 </div>
               </div>
-              <p className="text-xs uppercase tracking-wide text-gray-400 font-light mb-2">Durata Totale</p>
-              <p className="text-2xl font-bold text-gray-900">{summary.totalMonths} {t('months').toLowerCase()}</p>
+              <p className="text-xs uppercase tracking-wide text-orange-100 font-medium mb-2">Durata Totale</p>
+              <p className="text-3xl font-bold text-white">{summary.totalMonths} {t('months').toLowerCase()}</p>
             </CardContent>
           </Card>
         </div>
 
-        {/* Chart Section */}
-        <Card className="border border-gray-100 rounded-xl shadow-sm mb-12" data-testid="chart-card">
+        {/* Chart with gradient */}
+        <Card className="border-0 rounded-2xl shadow-xl mb-12 bg-white/80 backdrop-blur-sm" data-testid="chart-card">
           <CardContent className="pt-8 pb-6">
             <ResponsiveContainer width="100%" height={400}>
-              <LineChart data={chartData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" vertical={false} />
+              <AreaChart data={chartData}>
+                <defs>
+                  <linearGradient id="colorAccumulated" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#10b981" stopOpacity={0.3}/>
+                    <stop offset="95%" stopColor="#10b981" stopOpacity={0.05}/>
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" opacity={0.3} vertical={false} />
                 <XAxis
                   dataKey="month"
-                  stroke="#e5e7eb"
-                  tick={{ fill: '#9ca3af', fontSize: 11 }}
+                  stroke="#94a3b8"
+                  tick={{ fill: '#64748b', fontSize: 11 }}
                   axisLine={false}
                 />
                 <YAxis
-                  stroke="#e5e7eb"
-                  tick={{ fill: '#9ca3af', fontSize: 11 }}
+                  stroke="#94a3b8"
+                  tick={{ fill: '#64748b', fontSize: 11 }}
                   axisLine={false}
                 />
                 <Tooltip
                   formatter={(value) => `€${value}`}
                   contentStyle={{ 
-                    backgroundColor: 'white', 
-                    border: '1px solid #e5e7eb',
-                    borderRadius: '10px',
-                    boxShadow: '0 2px 8px rgba(0,0,0,0.04)'
+                    backgroundColor: 'rgba(255, 255, 255, 0.95)', 
+                    border: 'none',
+                    borderRadius: '12px',
+                    boxShadow: '0 8px 24px rgba(0,0,0,0.12)'
                   }}
-                  labelStyle={{ color: '#374151', fontWeight: 500 }}
+                  labelStyle={{ color: '#1e293b', fontWeight: 600 }}
                 />
-                <Line
+                <Area
                   type="monotone"
                   dataKey="accumulated"
                   stroke="#10b981"
-                  strokeWidth={2.5}
-                  dot={false}
+                  strokeWidth={3}
+                  fill="url(#colorAccumulated)"
                   name={t('accumulated')}
                 />
-              </LineChart>
+              </AreaChart>
             </ResponsiveContainer>
           </CardContent>
         </Card>
 
-        {/* Configuration Section */}
+        {/* Configuration with gradient cards */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Periods */}
-          <Card className="border border-gray-100 rounded-xl shadow-sm" data-testid="periods-card">
+          <Card className="border-0 rounded-2xl shadow-lg bg-white/80 backdrop-blur-sm" data-testid="periods-card">
             <CardContent className="pt-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-6">{t('periods')}</h3>
+              <h3 className="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+                <span className="w-2 h-8 bg-gradient-to-b from-emerald-500 to-teal-500 rounded-full"></span>
+                {t('periods')}
+              </h3>
               <ScrollArea className="h-[300px] pr-3">
                 {periods.map((period, index) => (
                   <div
                     key={period.id}
-                    className="p-5 mb-3 border border-gray-100 rounded-lg bg-gray-50"
+                    className="p-5 mb-3 border-2 border-emerald-100 rounded-xl bg-gradient-to-br from-white to-emerald-50 hover:border-emerald-300 transition-all duration-200 hover:shadow-md"
                     data-testid={`period-${index}`}
                   >
                     <div className="flex justify-between items-center mb-4">
-                      <span className="text-sm font-medium text-gray-900">{t('period')} {index + 1}</span>
+                      <span className="text-sm font-semibold text-emerald-700">{t('period')} {index + 1}</span>
                       <Button
                         variant="ghost"
                         size="sm"
                         onClick={() => removePeriod(period.id)}
                         disabled={periods.length === 1}
-                        className="h-7 w-7 p-0 hover:bg-white"
+                        className="h-7 w-7 p-0 hover:bg-red-50 rounded-full"
                         data-testid={`remove-period-${index}`}
                       >
-                        <X className="h-4 w-4 text-gray-400" />
+                        <X className="h-4 w-4 text-red-400" />
                       </Button>
                     </div>
                     <div className="grid grid-cols-3 gap-3">
                       <div>
-                        <Label className="text-xs text-gray-400 font-light mb-1">{t('duration')}</Label>
+                        <Label className="text-xs text-emerald-600 font-medium mb-1">{t('duration')}</Label>
                         <Input
                           type="number"
                           value={period.months}
                           onChange={(e) => updatePeriod(period.id, 'months', e.target.value)}
-                          className="h-9 border-gray-200 rounded-lg"
+                          className="h-9 border-emerald-200 rounded-lg focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
                           data-testid={`period-months-${index}`}
                         />
                       </div>
                       <div>
-                        <Label className="text-xs text-gray-400 font-light mb-1">Tasso %</Label>
+                        <Label className="text-xs text-emerald-600 font-medium mb-1">Tasso %</Label>
                         <Input
                           type="number"
                           step="0.1"
                           value={period.annualRate}
                           onChange={(e) => updatePeriod(period.id, 'annualRate', e.target.value)}
-                          className="h-9 border-gray-200 rounded-lg"
+                          className="h-9 border-emerald-200 rounded-lg focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
                           data-testid={`period-rate-${index}`}
                         />
                       </div>
                       <div>
-                        <Label className="text-xs text-gray-400 font-light mb-1">€/mese</Label>
+                        <Label className="text-xs text-emerald-600 font-medium mb-1">€/mese</Label>
                         <Input
                           type="number"
                           value={period.monthlyContribution}
                           onChange={(e) =>
                             updatePeriod(period.id, 'monthlyContribution', e.target.value)
                           }
-                          className="h-9 border-gray-200 rounded-lg"
+                          className="h-9 border-emerald-200 rounded-lg focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
                           data-testid={`period-contribution-${index}`}
                         />
                       </div>
@@ -417,7 +442,7 @@ function App() {
               </ScrollArea>
               <Button 
                 onClick={addPeriod} 
-                className="w-full mt-4 bg-emerald-500 hover:bg-emerald-600 text-white rounded-lg h-11 shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
+                className="w-full mt-4 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white rounded-xl h-11 shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
                 data-testid="add-period-btn"
               >
                 <Plus className="h-4 w-4 mr-2" />
@@ -426,35 +451,37 @@ function App() {
             </CardContent>
           </Card>
 
-          {/* One-Time Investments */}
-          <Card className="border border-gray-100 rounded-xl shadow-sm" data-testid="one-time-investments-card">
+          <Card className="border-0 rounded-2xl shadow-lg bg-white/80 backdrop-blur-sm" data-testid="one-time-investments-card">
             <CardContent className="pt-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-6">{t('oneTimeInvestments')}</h3>
+              <h3 className="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+                <span className="w-2 h-8 bg-gradient-to-b from-purple-500 to-pink-500 rounded-full"></span>
+                {t('oneTimeInvestments')}
+              </h3>
               <ScrollArea className="h-[300px] pr-3">
                 {oneTimeInvestments.length === 0 ? (
-                  <p className="text-sm text-gray-300 text-center py-8">{t('noInvestments')}</p>
+                  <p className="text-sm text-gray-400 text-center py-8">{t('noInvestments')}</p>
                 ) : (
                   oneTimeInvestments.map((inv, index) => (
                     <div
                       key={inv.id}
-                      className="p-4 mb-3 border border-gray-100 rounded-lg bg-gray-50"
+                      className="p-4 mb-3 border-2 border-purple-100 rounded-xl bg-gradient-to-br from-white to-purple-50 hover:border-purple-300 transition-all duration-200 hover:shadow-md"
                       data-testid={`one-time-investment-${index}`}
                     >
                       <div className="flex justify-between items-center mb-3">
-                        <span className="text-sm font-medium text-gray-900">{t('investment')} {index + 1}</span>
+                        <span className="text-sm font-semibold text-purple-700">{t('investment')} {index + 1}</span>
                         <Button
                           variant="ghost"
                           size="sm"
                           onClick={() => removeOneTimeInvestment(inv.id)}
-                          className="h-7 w-7 p-0 hover:bg-white"
+                          className="h-7 w-7 p-0 hover:bg-red-50 rounded-full"
                           data-testid={`remove-one-time-${index}`}
                         >
-                          <X className="h-4 w-4 text-gray-400" />
+                          <X className="h-4 w-4 text-red-400" />
                         </Button>
                       </div>
                       <div className="grid grid-cols-2 gap-3">
                         <div>
-                          <Label className="text-xs text-gray-400 font-light mb-1">{t('month')}</Label>
+                          <Label className="text-xs text-purple-600 font-medium mb-1">{t('month')}</Label>
                           <Input
                             type="number"
                             min="1"
@@ -462,19 +489,19 @@ function App() {
                             onChange={(e) =>
                               updateOneTimeInvestment(inv.id, 'month', e.target.value)
                             }
-                            className="h-9 border-gray-200 rounded-lg"
+                            className="h-9 border-purple-200 rounded-lg focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
                             data-testid={`one-time-month-${index}`}
                           />
                         </div>
                         <div>
-                          <Label className="text-xs text-gray-400 font-light mb-1">{t('amount')}</Label>
+                          <Label className="text-xs text-purple-600 font-medium mb-1">{t('amount')}</Label>
                           <Input
                             type="number"
                             value={inv.amount}
                             onChange={(e) =>
                               updateOneTimeInvestment(inv.id, 'amount', e.target.value)
                             }
-                            className="h-9 border-gray-200 rounded-lg"
+                            className="h-9 border-purple-200 rounded-lg focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
                             data-testid={`one-time-amount-${index}`}
                           />
                         </div>
@@ -486,7 +513,7 @@ function App() {
               <Button
                 onClick={addOneTimeInvestment}
                 variant="outline"
-                className="w-full mt-4 border-2 border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300 rounded-lg h-11 shadow-sm hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
+                className="w-full mt-4 border-2 border-purple-300 text-purple-700 hover:bg-purple-50 hover:border-purple-400 rounded-xl h-11 shadow-sm hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
                 data-testid="add-one-time-btn"
               >
                 <Plus className="h-4 w-4 mr-2" />
@@ -496,62 +523,63 @@ function App() {
           </Card>
         </div>
 
-        {/* Save Plan */}
+        {/* Save Plan with gradient button */}
         <div className="mt-8 max-w-md mx-auto">
           <Input
             value={planName}
             onChange={(e) => setPlanName(e.target.value)}
             placeholder={t('planPlaceholder')}
-            className="mb-3 border-gray-200 rounded-lg"
+            className="mb-3 border-2 border-emerald-200 rounded-xl focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 shadow-sm"
             data-testid="plan-name-input"
           />
           <Button 
             onClick={savePlan} 
-            className="w-full bg-emerald-500 hover:bg-emerald-600 text-white rounded-lg h-11 shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
+            className="w-full bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 hover:from-emerald-600 hover:via-teal-600 hover:to-cyan-600 text-white rounded-xl h-12 shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-semibold"
             data-testid="save-plan-btn"
           >
+            <Sparkles className="h-4 w-4 mr-2" />
             {t('save')}
           </Button>
         </div>
       </div>
 
-      {/* Sidebar */}
+      {/* Sidebar with blur effect */}
       {showSidebar && (
         <div
-          className="fixed inset-0 bg-black bg-opacity-10 z-50"
+          className="fixed inset-0 bg-black/20 backdrop-blur-sm z-50"
           onClick={() => setShowSidebar(false)}
           data-testid="sidebar-overlay"
         >
           <div
-            className="absolute right-0 top-0 h-full w-80 bg-white shadow-lg p-6"
+            className="absolute right-0 top-0 h-full w-80 bg-white/90 backdrop-blur-md shadow-2xl p-6"
             onClick={(e) => e.stopPropagation()}
             data-testid="sidebar"
           >
             <div className="flex justify-between items-center mb-6">
-              <h2 className="text-xl font-semibold text-gray-900">{t('savedPlans')}</h2>
+              <h2 className="text-xl font-bold bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">{t('savedPlans')}</h2>
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={() => setShowSidebar(false)}
-                className="h-8 w-8 p-0"
+                className="h-8 w-8 p-0 rounded-full hover:bg-gray-100"
               >
                 <X className="h-5 w-5 text-gray-400" />
               </Button>
             </div>
             <ScrollArea className="h-[calc(100vh-100px)]">
               {savedPlans.length === 0 ? (
-                <p className="text-gray-300 text-center py-8 text-sm">{t('noSavedPlans')}</p>
+                <p className="text-gray-400 text-center py-8 text-sm">{t('noSavedPlans')}</p>
               ) : (
                 savedPlans.map((plan) => (
                   <div
                     key={plan.id}
-                    className="p-4 border border-gray-100 rounded-lg mb-3 hover:bg-gray-50"
+                    className="p-4 border-2 border-emerald-100 rounded-xl mb-3 hover:bg-emerald-50 hover:border-emerald-300 transition-all duration-200"
                     data-testid={`saved-plan-${plan.id}`}
                   >
                     <div className="flex justify-between items-start">
                       <div className="flex-1">
-                        <h3 className="font-medium text-gray-900 text-sm">{plan.name}</h3>
-                        <p className="text-xs text-gray-400 mt-1">
+                        <h3 className="font-semibold text-gray-900 text-sm">{plan.name}</h3>
+                        <p className="text-xs text-gray-500 mt-1">
                           {plan.periods.length} {plan.periods.length > 1 ? t('periods_count_plural') : t('periods_count')}
                         </p>
                       </div>
@@ -559,7 +587,7 @@ function App() {
                         <Button
                           size="sm"
                           onClick={() => loadPlan(plan)}
-                          className="bg-emerald-500 hover:bg-emerald-600 text-white text-xs rounded-lg px-3 shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all duration-200"
+                          className="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-xs rounded-xl px-3 shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all duration-200"
                           data-testid={`load-saved-plan-${plan.id}`}
                         >
                           {t('load')}
@@ -568,10 +596,10 @@ function App() {
                           size="sm"
                           variant="ghost"
                           onClick={() => deletePlan(plan.id)}
-                          className="h-8 w-8 p-0"
+                          className="h-8 w-8 p-0 rounded-full hover:bg-red-50"
                           data-testid={`delete-saved-plan-${plan.id}`}
                         >
-                          <X className="h-4 w-4 text-gray-400" />
+                          <X className="h-4 w-4 text-red-400" />
                         </Button>
                       </div>
                     </div>
