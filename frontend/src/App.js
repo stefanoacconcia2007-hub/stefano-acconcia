@@ -396,10 +396,10 @@ function App() {
                         size="sm"
                         onClick={() => removePeriod(period.id)}
                         disabled={periods.length === 1}
-                        className="h-8 w-8 p-0 bg-gradient-to-br from-red-400 to-pink-500 hover:from-red-500 hover:to-pink-600 text-white rounded-full shadow-md hover:shadow-lg hover:scale-110 active:scale-95 transition-all duration-200"
+                        className="h-10 w-10 p-0 bg-gradient-to-br from-red-400 to-pink-500 hover:from-red-500 hover:to-pink-600 text-white rounded-full shadow-md hover:shadow-lg hover:scale-110 active:scale-95 transition-all duration-200"
                         data-testid={`remove-period-${index}`}
                       >
-                        <X className="h-4 w-4 text-white" />
+                        <X className="h-5 w-5 text-white" />
                       </Button>
                     </div>
                     <div className="grid grid-cols-3 gap-3">
