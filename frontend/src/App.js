@@ -264,7 +264,10 @@ function App() {
                 type="number"
                 min="0"
                 value={initialCapital}
-                onChange={(e) => setInitialCapital(parseFloat(e.target.value) || 0)}
+                onChange={(e) => {
+                  const value = parseFloat(e.target.value);
+                  setInitialCapital(value >= 0 ? value : 0);
+                }}
                 className="text-center text-4xl font-bold h-20 border-2 border-emerald-300 rounded-2xl focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 bg-white shadow-lg"
                 placeholder="0"
                 autoFocus
