@@ -486,7 +486,7 @@ function App() {
               <Button
                 onClick={addOneTimeInvestment}
                 variant="outline"
-                className="w-full mt-4 border border-gray-200 text-gray-600 hover:bg-gray-50 rounded-lg h-11"
+                className="w-full mt-4 border-2 border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300 rounded-lg h-11 shadow-sm hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
                 data-testid="add-one-time-btn"
               >
                 <Plus className="h-4 w-4 mr-2" />
