@@ -596,10 +596,10 @@ function App() {
                           size="sm"
                           variant="ghost"
                           onClick={() => deletePlan(plan.id)}
-                          className="h-8 w-8 p-0 rounded-full hover:bg-red-50"
+                          className="h-8 w-8 p-0 bg-gradient-to-br from-red-400 to-pink-500 hover:from-red-500 hover:to-pink-600 text-white rounded-full shadow-md hover:shadow-lg hover:scale-110 active:scale-95 transition-all duration-200"
                           data-testid={`delete-saved-plan-${plan.id}`}
                         >
-                          <X className="h-4 w-4 text-red-400" />
+                          <X className="h-4 w-4 text-white" />
                         </Button>
                       </div>
                     </div>
