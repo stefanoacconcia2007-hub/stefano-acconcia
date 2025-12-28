@@ -100,7 +100,7 @@ export const translations = {
     addInvestment: 'Investition hinzufügen',
     saveLoan: 'Plan speichern/laden',
     planName: 'Planname',
-    planPlaceholder: 'Mein Sparplan',
+    planPlaceholder: 'Mein Ansparplan',
     save: 'Speichern',
     load: 'Laden',
     summary: 'Zusammenfassung',
