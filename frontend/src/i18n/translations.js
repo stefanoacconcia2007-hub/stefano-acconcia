@@ -41,7 +41,7 @@ export const translations = {
     delete: 'Elimina'
   },
   en: {
-    appTitle: 'Modular DCA Calculator',
+    appTitle: 'ModulPAC',
     appSubtitle: 'Plan your investments with multiple periods and lump sum contributions',
     periods: 'Investment Periods',
     periodsDesc: 'Configure your DCA periods',
