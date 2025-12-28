@@ -516,7 +516,7 @@ function App() {
                 className="w-full mt-4 border-2 border-purple-300 text-purple-700 hover:bg-purple-50 hover:border-purple-400 rounded-xl h-11 shadow-sm hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
                 data-testid="add-one-time-btn"
               >
-                <Plus className="h-4 w-4 mr-2" />
+                <Plus className="h-5 w-5 mr-2" />
                 {t('addInvestment')}
               </Button>
             </CardContent>
