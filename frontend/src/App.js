@@ -39,9 +39,9 @@ const languages = [
 
 function App() {
   const { language, setLanguage, t } = useLanguage();
-  const [initialCapital, setInitialCapital] = useState(0);
+  const [initialCapital, setInitialCapital] = useState('');
   const [periods, setPeriods] = useState([
-    { id: '1', months: 12, annualRate: 5, monthlyContribution: 100 },
+    { id: '1', months: '', annualRate: '', monthlyContribution: '' },
   ]);
   const [oneTimeInvestments, setOneTimeInvestments] = useState([]);
   const [savedPlans, setSavedPlans] = useState([]);
