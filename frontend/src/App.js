@@ -103,9 +103,9 @@ function App() {
       ...periods,
       {
         id: Date.now().toString(),
-        months: 12,
-        annualRate: 5,
-        monthlyContribution: 100,
+        months: '',
+        annualRate: '',
+        monthlyContribution: '',
       },
     ]);
   };
