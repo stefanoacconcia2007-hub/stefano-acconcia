@@ -323,7 +323,7 @@ function App() {
                 </ScrollArea>
                 <Button 
                   onClick={addPeriod} 
-                  className="w-full bg-gray-900 hover:bg-gray-800 text-white"
+                  className="w-full bg-blue-600 hover:bg-blue-700 text-white rounded-full"
                   data-testid="add-period-btn"
                 >
                   <Plus className="h-4 w-4 mr-2" />
