@@ -127,8 +127,8 @@ function App() {
       ...oneTimeInvestments,
       {
         id: Date.now().toString(),
-        month: 1,
-        amount: 1000,
+        month: '',
+        amount: '',
       },
     ]);
   };
