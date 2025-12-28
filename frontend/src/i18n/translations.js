@@ -44,7 +44,7 @@ export const translations = {
     appTitle: 'ModulPAC',
     appSubtitle: 'Plan your investments with multiple periods and lump sum contributions',
     periods: 'Investment Periods',
-    periodsDesc: 'Configure your DCA periods',
+    periodsDesc: 'Configure your accumulation plan periods',
     period: 'Period',
     duration: 'Duration (months)',
     annualRate: 'Annual Rate (%)',
