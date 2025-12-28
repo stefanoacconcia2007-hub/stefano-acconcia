@@ -141,7 +141,7 @@ export const translations = {
     addInvestment: 'Ajouter Investissement',
     saveLoan: 'Sauvegarder/Charger Plan',
     planName: 'Nom du Plan',
-    planPlaceholder: 'Mon plan DCA',
+    planPlaceholder: 'Mon plan d\'accumulation',
     save: 'Sauvegarder',
     load: 'Charger',
     summary: 'Résumé',
