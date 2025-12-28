@@ -507,7 +507,7 @@ function App() {
           />
           <Button 
             onClick={savePlan} 
-            className="w-full bg-emerald-500 hover:bg-emerald-600 text-white rounded-lg h-11"
+            className="w-full bg-emerald-500 hover:bg-emerald-600 text-white rounded-lg h-11 shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
             data-testid="save-plan-btn"
           >
             {t('save')}
