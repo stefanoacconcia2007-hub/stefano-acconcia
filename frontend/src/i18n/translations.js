@@ -123,7 +123,7 @@ export const translations = {
     delete: 'Löschen'
   },
   fr: {
-    appTitle: 'Calculateur DCA Modulaire',
+    appTitle: 'ModulPAC',
     appSubtitle: 'Planifiez vos investissements avec plusieurs périodes et contributions ponctuelles',
     periods: 'Périodes d\'Investissement',
     periodsDesc: 'Configurez vos périodes DCA',
