@@ -262,6 +262,7 @@ function App() {
               <span className="absolute left-6 top-1/2 -translate-y-1/2 text-3xl text-emerald-600">€</span>
               <Input
                 type="number"
+                min="0"
                 value={initialCapital}
                 onChange={(e) => setInitialCapital(parseFloat(e.target.value) || 0)}
                 className="text-center text-4xl font-bold h-20 border-2 border-emerald-300 rounded-2xl focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 bg-white shadow-lg"
