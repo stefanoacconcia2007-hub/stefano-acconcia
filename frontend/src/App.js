@@ -422,7 +422,7 @@ function App() {
                 <div className="flex gap-2">
                   <Button 
                     onClick={savePlan} 
-                    className="flex-1 bg-gray-900 hover:bg-gray-800 text-white"
+                    className="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full"
                     data-testid="save-plan-btn"
                   >
                     {t('save')}
@@ -430,7 +430,7 @@ function App() {
                   <Button
                     onClick={() => setShowSidebar(!showSidebar)}
                     variant="outline"
-                    className="flex-1 border-gray-300 hover:bg-gray-50"
+                    className="flex-1 border-2 border-emerald-400 text-emerald-600 hover:bg-emerald-50 rounded-full"
                     data-testid="load-plan-btn"
                   >
                     {t('load')}
