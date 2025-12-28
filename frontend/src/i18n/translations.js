@@ -126,7 +126,7 @@ export const translations = {
     appTitle: 'ModulPAC',
     appSubtitle: 'Planifiez vos investissements avec plusieurs périodes et contributions ponctuelles',
     periods: 'Périodes d\'Investissement',
-    periodsDesc: 'Configurez vos périodes DCA',
+    periodsDesc: 'Configurez vos périodes de plan d\'accumulation',
     period: 'Période',
     duration: 'Durée (mois)',
     annualRate: 'Taux Annuel (%)',
