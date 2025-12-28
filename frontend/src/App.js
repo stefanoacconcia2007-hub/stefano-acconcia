@@ -561,9 +561,9 @@ function App() {
                 variant="ghost"
                 size="sm"
                 onClick={() => setShowSidebar(false)}
-                className="h-8 w-8 p-0 rounded-full hover:bg-gray-100"
+                className="h-9 w-9 p-0 bg-gradient-to-br from-gray-400 to-gray-600 hover:from-gray-500 hover:to-gray-700 text-white rounded-full shadow-md hover:shadow-lg hover:scale-110 active:scale-95 transition-all duration-200"
               >
-                <X className="h-5 w-5 text-gray-400" />
+                <X className="h-5 w-5 text-white" />
               </Button>
             </div>
             <ScrollArea className="h-[calc(100vh-100px)]">
