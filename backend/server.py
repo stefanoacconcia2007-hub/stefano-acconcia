@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, HTTPException
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -6,7 +6,7 @@ import os
 import logging
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
-from typing import List
+from typing import List, Optional
 import uuid
 from datetime import datetime, timezone
 
@@ -26,45 +26,78 @@ app = FastAPI()
 api_router = APIRouter(prefix="/api")
 
 
-# Define Models
-class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
-    
+# Define Models for PAC Calculator
+class Period(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    months: int
+    annualRate: float
+    monthlyContribution: float
 
-class StatusCheckCreate(BaseModel):
-    client_name: str
+class OneTimeInvestment(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    month: int
+    amount: float
 
-# Add your routes to the router instead of directly to app
+class PlanBase(BaseModel):
+    name: str
+    periods: List[Period]
+    oneTimeInvestments: List[OneTimeInvestment] = []
+
+class Plan(PlanBase):
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    createdAt: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class PlanCreate(PlanBase):
+    pass
+
+# PAC Calculator Routes
 @api_router.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"message": "PAC Calculator API"}
 
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.model_dump()
-    status_obj = StatusCheck(**status_dict)
+@api_router.post("/plans", response_model=Plan)
+async def create_plan(plan_input: PlanCreate):
+    plan_obj = Plan(**plan_input.model_dump())
     
     # Convert to dict and serialize datetime to ISO string for MongoDB
-    doc = status_obj.model_dump()
-    doc['timestamp'] = doc['timestamp'].isoformat()
+    doc = plan_obj.model_dump()
+    doc['createdAt'] = doc['createdAt'].isoformat()
     
-    _ = await db.status_checks.insert_one(doc)
-    return status_obj
+    await db.plans.insert_one(doc)
+    return plan_obj
 
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks():
-    # Exclude MongoDB's _id field from the query results
-    status_checks = await db.status_checks.find({}, {"_id": 0}).to_list(1000)
+@api_router.get("/plans", response_model=List[Plan])
+async def get_plans():
+    plans = await db.plans.find({}, {"_id": 0}).to_list(1000)
     
     # Convert ISO string timestamps back to datetime objects
-    for check in status_checks:
-        if isinstance(check['timestamp'], str):
-            check['timestamp'] = datetime.fromisoformat(check['timestamp'])
+    for plan in plans:
+        if isinstance(plan.get('createdAt'), str):
+            plan['createdAt'] = datetime.fromisoformat(plan['createdAt'])
     
-    return status_checks
+    return plans
+
+@api_router.get("/plans/{plan_id}", response_model=Plan)
+async def get_plan(plan_id: str):
+    plan = await db.plans.find_one({"id": plan_id}, {"_id": 0})
+    
+    if not plan:
+        raise HTTPException(status_code=404, detail="Plan not found")
+    
+    if isinstance(plan.get('createdAt'), str):
+        plan['createdAt'] = datetime.fromisoformat(plan['createdAt'])
+    
+    return plan
+
+@api_router.delete("/plans/{plan_id}")
+async def delete_plan(plan_id: str):
+    result = await db.plans.delete_one({"id": plan_id})
+    
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Plan not found")
+    
+    return {"message": "Plan deleted successfully"}
 
 # Include the router in the main app
 app.include_router(api_router)
