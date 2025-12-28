@@ -82,7 +82,7 @@ export const translations = {
     delete: 'Delete'
   },
   de: {
-    appTitle: 'Modularer Sparplan-Rechner',
+    appTitle: 'ModulPAC',
     appSubtitle: 'Planen Sie Ihre Investitionen mit mehreren Perioden und Einmalzahlungen',
     periods: 'Anlageperioden',
     periodsDesc: 'Konfigurieren Sie Ihre Sparplan-Perioden',
