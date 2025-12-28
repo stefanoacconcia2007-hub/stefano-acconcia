@@ -212,7 +212,7 @@ function App() {
             <Button
               onClick={() => setShowSidebar(!showSidebar)}
               variant="outline"
-              className="border border-gray-200 text-gray-600 hover:bg-gray-50 rounded-lg"
+              className="border-2 border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300 rounded-lg shadow-sm hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
               data-testid="load-plan-btn"
             >
               {t('load')}
