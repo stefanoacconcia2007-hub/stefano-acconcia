@@ -1,6 +1,6 @@
 export const translations = {
   it: {
-    appTitle: 'Calcolatore PAC Modulare',
+    appTitle: 'ModulPAC',
     appSubtitle: 'Pianifica i tuoi investimenti con periodi multipli e contributi una tantum',
     periods: 'Periodi di Investimento',
     periodsDesc: 'Configura i tuoi periodi PAC',
