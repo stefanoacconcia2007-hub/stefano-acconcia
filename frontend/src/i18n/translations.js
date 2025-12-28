@@ -59,7 +59,7 @@ export const translations = {
     addInvestment: 'Add Investment',
     saveLoan: 'Save/Load Plan',
     planName: 'Plan Name',
-    planPlaceholder: 'My DCA plan',
+    planPlaceholder: 'My accumulation plan',
     save: 'Save',
     load: 'Load',
     summary: 'Summary',
