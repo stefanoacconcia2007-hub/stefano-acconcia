@@ -539,7 +539,7 @@ function App() {
                         <Button
                           size="sm"
                           onClick={() => loadPlan(plan)}
-                          className="bg-gray-900 hover:bg-gray-800 text-white text-xs"
+                          className="bg-blue-600 hover:bg-blue-700 text-white text-xs rounded-full"
                           data-testid={`load-saved-plan-${plan.id}`}
                         >
                           {t('load')}
