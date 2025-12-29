@@ -8,50 +8,55 @@ const ModulPACLogo = ({ className = "h-10 w-10" }) => {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
-      {/* Hexagonal Modular Growth Pattern */}
+      {/* Stacked Coins - Representing Capital Accumulation */}
       
-      {/* Central Hexagon - Core */}
-      <polygon 
-        points="50,20 65,30 65,50 50,60 35,50 35,30" 
-        fill="white" 
-        opacity="1"
+      {/* Bottom coin stack (tallest - final capital) */}
+      <ellipse cx="75" cy="75" rx="18" ry="6" fill="white" opacity="0.5" />
+      <rect x="57" y="45" width="36" height="30" fill="white" opacity="0.5" />
+      <ellipse cx="75" cy="45" rx="18" ry="6" fill="white" opacity="0.95" />
+      {/* Euro symbol on top coin */}
+      <text x="75" y="49" textAnchor="middle" fill="rgba(16,185,129,0.9)" fontSize="12" fontWeight="bold">€</text>
+      
+      {/* Middle coin stack */}
+      <ellipse cx="45" cy="80" rx="15" ry="5" fill="white" opacity="0.4" />
+      <rect x="30" y="60" width="30" height="20" fill="white" opacity="0.4" />
+      <ellipse cx="45" cy="60" rx="15" ry="5" fill="white" opacity="0.85" />
+      <text x="45" y="64" textAnchor="middle" fill="rgba(16,185,129,0.8)" fontSize="10" fontWeight="bold">€</text>
+      
+      {/* Small coin stack (starting investment) */}
+      <ellipse cx="20" cy="82" rx="12" ry="4" fill="white" opacity="0.3" />
+      <rect x="8" y="72" width="24" height="10" fill="white" opacity="0.3" />
+      <ellipse cx="20" cy="72" rx="12" ry="4" fill="white" opacity="0.75" />
+      <text x="20" y="75" textAnchor="middle" fill="rgba(16,185,129,0.7)" fontSize="8" fontWeight="bold">€</text>
+      
+      {/* Growth Arrow */}
+      <path
+        d="M 12 68 L 40 52 L 70 38"
+        stroke="white"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
+        opacity="0.9"
       />
       
-      {/* Growing Hexagons - Representing Accumulation */}
-      {/* Left Module */}
+      {/* Arrow Head */}
       <polygon 
-        points="35,50 50,60 50,75 35,85 20,75 20,60" 
+        points="70,38 62,35 64,43" 
         fill="white" 
-        opacity="0.75"
+        opacity="0.9"
       />
       
-      {/* Right Module */}
-      <polygon 
-        points="65,50 80,60 80,75 65,85 50,75 50,60" 
-        fill="white" 
-        opacity="0.85"
-      />
+      {/* Plus signs - monthly contributions */}
+      <g opacity="0.8">
+        <text x="28" y="58" fill="white" fontSize="10" fontWeight="bold">+</text>
+        <text x="55" y="42" fill="white" fontSize="10" fontWeight="bold">+</text>
+      </g>
       
-      {/* Top Right Extension - Growth */}
-      <polygon 
-        points="65,30 80,20 95,30 95,45 80,55 65,45" 
-        fill="white" 
-        opacity="0.6"
-      />
-      
-      {/* Connecting Lines - Network Effect */}
-      <line x1="50" y1="40" x2="50" y2="60" stroke="rgba(16,185,129,0.8)" strokeWidth="2" />
-      <line x1="42" y1="35" x2="35" y2="50" stroke="rgba(16,185,129,0.6)" strokeWidth="1.5" />
-      <line x1="58" y1="35" x2="65" y2="50" stroke="rgba(16,185,129,0.6)" strokeWidth="1.5" />
-      
-      {/* Growth Spark - Top */}
-      <circle cx="50" cy="12" r="4" fill="white" opacity="0.9" />
-      <line x1="50" y1="16" x2="50" y2="20" stroke="white" strokeWidth="2" opacity="0.8" />
-      
-      {/* Mini Sparkles */}
-      <circle cx="88" cy="25" r="2" fill="white" opacity="0.7" />
-      <circle cx="12" cy="65" r="2" fill="white" opacity="0.5" />
-      <circle cx="75" cy="90" r="1.5" fill="white" opacity="0.6" />
+      {/* Interest sparkle */}
+      <circle cx="82" cy="32" r="3" fill="white" opacity="0.9" />
+      <path d="M 82 26 L 82 29 M 82 35 L 82 38 M 76 32 L 79 32 M 85 32 L 88 32" 
+            stroke="white" strokeWidth="1.5" strokeLinecap="round" opacity="0.7" />
     </svg>
   );
 };
