@@ -391,6 +391,7 @@ function App() {
                 />
                 <Legend />
                 <Area
+                  yAxisId="left"
                   type="monotone"
                   dataKey="invested"
                   stroke="#6b7280"
@@ -399,6 +400,7 @@ function App() {
                   name={t('invested')}
                 />
                 <Area
+                  yAxisId="left"
                   type="monotone"
                   dataKey="accumulated"
                   stroke="#10b981"
