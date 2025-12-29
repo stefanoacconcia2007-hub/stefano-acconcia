@@ -406,6 +406,15 @@ function App() {
                   fill="url(#colorAccumulated)"
                   name={t('accumulated')}
                 />
+                <Line
+                  yAxisId="right"
+                  type="monotone"
+                  dataKey="capitalGainPercent"
+                  stroke="#f59e0b"
+                  strokeWidth={2}
+                  dot={false}
+                  name="Capital Gain %"
+                />
               </AreaChart>
             </ResponsiveContainer>
           </CardContent>
