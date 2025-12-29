@@ -146,17 +146,17 @@ function App() {
   };
 
   const { chartData, summary } = useMemo(() => {
-    const totalMonths = periods.reduce((sum, p) => sum + p.months, 0);
+    const totalMonths = periods.reduce((sum, p) => sum + (parseFloat(p.months) || 0), 0);
     const data = [];
-    let totalInvested = initialCapital;
-    let totalAccumulated = initialCapital;
+    let totalInvested = parseFloat(initialCapital) || 0;
+    let totalAccumulated = parseFloat(initialCapital) || 0;
     let currentPeriodIndex = 0;
     let monthsInCurrentPeriod = 0;
 
     for (let month = 0; month <= totalMonths; month++) {
       while (
         currentPeriodIndex < periods.length &&
-        monthsInCurrentPeriod >= periods[currentPeriodIndex].months
+        monthsInCurrentPeriod >= (parseFloat(periods[currentPeriodIndex].months) || 0)
       ) {
         monthsInCurrentPeriod = 0;
         currentPeriodIndex++;
@@ -165,16 +165,19 @@ function App() {
       const currentPeriod = periods[currentPeriodIndex];
 
       if (month > 0 && currentPeriod) {
-        totalInvested += currentPeriod.monthlyContribution;
-        totalAccumulated += currentPeriod.monthlyContribution;
+        const contribution = parseFloat(currentPeriod.monthlyContribution) || 0;
+        totalInvested += contribution;
+        totalAccumulated += contribution;
 
         const oneTimeForThisMonth = oneTimeInvestments.filter((inv) => inv.month === month);
         oneTimeForThisMonth.forEach((inv) => {
-          totalInvested += inv.amount;
-          totalAccumulated += inv.amount;
+          const amount = parseFloat(inv.amount) || 0;
+          totalInvested += amount;
+          totalAccumulated += amount;
         });
 
-        const monthlyRate = currentPeriod.annualRate / 12 / 100;
+        const annualRate = parseFloat(currentPeriod.annualRate) || 0;
+        const monthlyRate = annualRate / 12 / 100;
         totalAccumulated *= 1 + monthlyRate;
 
         monthsInCurrentPeriod++;
