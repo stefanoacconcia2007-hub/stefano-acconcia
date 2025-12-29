@@ -188,6 +188,7 @@ function App() {
         month,
         invested: parseFloat(totalInvested.toFixed(2)),
         accumulated: parseFloat(totalAccumulated.toFixed(2)),
+        capitalGainPercent: totalInvested > 0 ? parseFloat(((totalAccumulated - totalInvested) / totalInvested * 100).toFixed(2)) : 0,
       });
     }
 
