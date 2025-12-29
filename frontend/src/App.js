@@ -359,9 +359,19 @@ function App() {
                   axisLine={false}
                 />
                 <YAxis
+                  yAxisId="left"
                   stroke="#94a3b8"
                   tick={{ fill: '#64748b', fontSize: 11 }}
                   axisLine={false}
+                  label={{ value: 'Capitale (€)', angle: -90, position: 'insideLeft', style: { fill: '#64748b', fontSize: 11 } }}
+                />
+                <YAxis
+                  yAxisId="right"
+                  orientation="right"
+                  stroke="#f59e0b"
+                  tick={{ fill: '#f59e0b', fontSize: 11 }}
+                  axisLine={false}
+                  label={{ value: 'Capital Gain (%)', angle: 90, position: 'insideRight', style: { fill: '#f59e0b', fontSize: 11 } }}
                 />
                 <Tooltip
                   formatter={(value, name) => {
