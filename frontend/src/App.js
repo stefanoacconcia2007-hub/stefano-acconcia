@@ -364,14 +364,20 @@ function App() {
                   axisLine={false}
                 />
                 <Tooltip
-                  formatter={(value) => `€${value}`}
+                  formatter={(value, name) => {
+                    if (name === 'capitalGainPercent') {
+                      return [`${value}%`, 'Capital Gain %'];
+                    }
+                    return [`€${value}`, name];
+                  }}
                   contentStyle={{ 
                     backgroundColor: 'rgba(255, 255, 255, 0.95)', 
                     border: 'none',
                     borderRadius: '12px',
-                    boxShadow: '0 8px 24px rgba(0,0,0,0.12)'
+                    boxShadow: '0 8px 24px rgba(0,0,0,0.12)',
+                    padding: '12px 16px'
                   }}
-                  labelStyle={{ color: '#1e293b', fontWeight: 600 }}
+                  labelStyle={{ color: '#1e293b', fontWeight: 600, marginBottom: '8px' }}
                 />
                 <Legend />
                 <Area
