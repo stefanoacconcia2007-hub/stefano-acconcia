@@ -8,86 +8,54 @@ const ModulPACLogo = ({ className = "h-10 w-10" }) => {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <defs>
-        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#10b981" stopOpacity="0.9" />
-          <stop offset="100%" stopColor="#06b6d4" stopOpacity="0.9" />
-        </linearGradient>
-        <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#14b8a6" stopOpacity="0.8" />
-          <stop offset="100%" stopColor="#10b981" stopOpacity="0.8" />
-        </linearGradient>
-        <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#06b6d4" stopOpacity="0.7" />
-          <stop offset="100%" stopColor="#14b8a6" stopOpacity="0.7" />
-        </linearGradient>
-        <linearGradient id="circleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#10b981" />
-          <stop offset="50%" stopColor="#14b8a6" />
-          <stop offset="100%" stopColor="#06b6d4" />
-        </linearGradient>
-      </defs>
-      
-      {/* Background Circle */}
-      <circle cx="50" cy="50" r="48" fill="url(#circleGrad)" opacity="0.15" />
-      
-      {/* Modular Cubes Stack - Representing Accumulation */}
+      {/* Modular Cubes Stack - White version for contrast on gradient background */}
       
       {/* Cube 1 - Bottom (Largest) */}
-      <g transform="translate(20, 55)">
+      <g transform="translate(15, 50)">
         {/* Front face */}
-        <path d="M 0 15 L 15 8 L 30 15 L 15 22 Z" fill="url(#grad1)" />
+        <path d="M 0 18 L 18 9 L 36 18 L 18 27 Z" fill="white" opacity="1" />
         {/* Top face */}
-        <path d="M 15 8 L 30 15 L 30 0 L 15 -7 Z" fill="url(#grad1)" opacity="0.6" />
+        <path d="M 18 9 L 36 18 L 36 0 L 18 -9 Z" fill="white" opacity="0.7" />
         {/* Side face */}
-        <path d="M 0 15 L 0 0 L 15 -7 L 15 8 Z" fill="url(#grad1)" opacity="0.8" />
+        <path d="M 0 18 L 0 0 L 18 -9 L 18 9 Z" fill="white" opacity="0.85" />
       </g>
       
       {/* Cube 2 - Middle */}
-      <g transform="translate(30, 40)">
-        <path d="M 0 12 L 12 6 L 24 12 L 12 18 Z" fill="url(#grad2)" />
-        <path d="M 12 6 L 24 12 L 24 0 L 12 -6 Z" fill="url(#grad2)" opacity="0.6" />
-        <path d="M 0 12 L 0 0 L 12 -6 L 12 6 Z" fill="url(#grad2)" opacity="0.8" />
+      <g transform="translate(28, 32)">
+        <path d="M 0 14 L 14 7 L 28 14 L 14 21 Z" fill="white" opacity="0.95" />
+        <path d="M 14 7 L 28 14 L 28 0 L 14 -7 Z" fill="white" opacity="0.65" />
+        <path d="M 0 14 L 0 0 L 14 -7 L 14 7 Z" fill="white" opacity="0.8" />
       </g>
       
       {/* Cube 3 - Top (Smallest) */}
-      <g transform="translate(42, 28)">
-        <path d="M 0 10 L 10 5 L 20 10 L 10 15 Z" fill="url(#grad3)" />
-        <path d="M 10 5 L 20 10 L 20 0 L 10 -5 Z" fill="url(#grad3)" opacity="0.6" />
-        <path d="M 0 10 L 0 0 L 10 -5 L 10 5 Z" fill="url(#grad3)" opacity="0.8" />
+      <g transform="translate(42, 18)">
+        <path d="M 0 11 L 11 5.5 L 22 11 L 11 16.5 Z" fill="white" opacity="0.9" />
+        <path d="M 11 5.5 L 22 11 L 22 0 L 11 -5.5 Z" fill="white" opacity="0.6" />
+        <path d="M 0 11 L 0 0 L 11 -5.5 L 11 5.5 Z" fill="white" opacity="0.75" />
       </g>
       
-      {/* Plus Signs Between Cubes - Representing Accumulation */}
-      <g opacity="0.9">
-        <path d="M 52 50 L 56 50 M 54 48 L 54 52" stroke="white" strokeWidth="2" strokeLinecap="round" />
-        <path d="M 65 38 L 69 38 M 67 36 L 67 40" stroke="white" strokeWidth="2" strokeLinecap="round" />
-      </g>
-      
-      {/* Rising Arrow Path */}
+      {/* Rising Arrow */}
       <path
-        d="M 15 70 Q 35 65, 50 52 T 75 30"
+        d="M 60 70 Q 65 55, 72 45 T 82 25"
         stroke="white"
-        strokeWidth="2.5"
-        strokeDasharray="4 3"
+        strokeWidth="3"
         strokeLinecap="round"
         fill="none"
-        opacity="0.6"
+        opacity="0.9"
       />
       
       {/* Arrow Head */}
       <path
-        d="M 75 30 L 70 33 M 75 30 L 73 36"
+        d="M 82 25 L 75 28 M 82 25 L 79 33"
         stroke="white"
-        strokeWidth="2.5"
+        strokeWidth="3"
         strokeLinecap="round"
-        opacity="0.8"
+        opacity="0.9"
       />
       
-      {/* Percentage Symbol - Stylized */}
-      <g transform="translate(78, 18)">
-        <circle cx="0" cy="0" r="2.5" fill="white" opacity="0.9" />
-        <line x1="2" y1="2" x2="8" y2="14" stroke="white" strokeWidth="2" strokeLinecap="round" opacity="0.9" />
-        <circle cx="10" cy="16" r="2.5" fill="white" opacity="0.9" />
+      {/* Plus signs - representing accumulation */}
+      <g opacity="0.8">
+        <path d="M 70 60 L 76 60 M 73 57 L 73 63" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
       </g>
     </svg>
   );
