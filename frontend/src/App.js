@@ -591,7 +591,7 @@ function App() {
                         <Button
                           size="sm"
                           onClick={() => loadPlan(plan)}
-                          className="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-xs rounded-xl px-3 shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all duration-200"
+                          className="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white rounded-xl px-5 py-2 shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all duration-200 font-semibold"
                           data-testid={`load-saved-plan-${plan.id}`}
                         >
                           {t('load')}
