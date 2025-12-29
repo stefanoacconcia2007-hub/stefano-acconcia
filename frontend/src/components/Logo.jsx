@@ -8,68 +8,87 @@ const ModulPACLogo = ({ className = "h-10 w-10" }) => {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
-      {/* Background Circle with Gradient */}
       <defs>
-        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#10b981" stopOpacity="0.9" />
+          <stop offset="100%" stopColor="#06b6d4" stopOpacity="0.9" />
+        </linearGradient>
+        <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#14b8a6" stopOpacity="0.8" />
+          <stop offset="100%" stopColor="#10b981" stopOpacity="0.8" />
+        </linearGradient>
+        <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#06b6d4" stopOpacity="0.7" />
+          <stop offset="100%" stopColor="#14b8a6" stopOpacity="0.7" />
+        </linearGradient>
+        <linearGradient id="circleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#10b981" />
           <stop offset="50%" stopColor="#14b8a6" />
           <stop offset="100%" stopColor="#06b6d4" />
         </linearGradient>
-        <linearGradient id="arrowGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#ffffff" />
-          <stop offset="100%" stopColor="#f0fdfa" />
-        </linearGradient>
       </defs>
       
-      {/* Main Circle */}
-      <circle cx="50" cy="50" r="48" fill="url(#logoGradient)" opacity="0.95" />
+      {/* Background Circle */}
+      <circle cx="50" cy="50" r="48" fill="url(#circleGrad)" opacity="0.15" />
       
-      {/* Growth Chart Lines */}
+      {/* Modular Cubes Stack - Representing Accumulation */}
+      
+      {/* Cube 1 - Bottom (Largest) */}
+      <g transform="translate(20, 55)">
+        {/* Front face */}
+        <path d="M 0 15 L 15 8 L 30 15 L 15 22 Z" fill="url(#grad1)" />
+        {/* Top face */}
+        <path d="M 15 8 L 30 15 L 30 0 L 15 -7 Z" fill="url(#grad1)" opacity="0.6" />
+        {/* Side face */}
+        <path d="M 0 15 L 0 0 L 15 -7 L 15 8 Z" fill="url(#grad1)" opacity="0.8" />
+      </g>
+      
+      {/* Cube 2 - Middle */}
+      <g transform="translate(30, 40)">
+        <path d="M 0 12 L 12 6 L 24 12 L 12 18 Z" fill="url(#grad2)" />
+        <path d="M 12 6 L 24 12 L 24 0 L 12 -6 Z" fill="url(#grad2)" opacity="0.6" />
+        <path d="M 0 12 L 0 0 L 12 -6 L 12 6 Z" fill="url(#grad2)" opacity="0.8" />
+      </g>
+      
+      {/* Cube 3 - Top (Smallest) */}
+      <g transform="translate(42, 28)">
+        <path d="M 0 10 L 10 5 L 20 10 L 10 15 Z" fill="url(#grad3)" />
+        <path d="M 10 5 L 20 10 L 20 0 L 10 -5 Z" fill="url(#grad3)" opacity="0.6" />
+        <path d="M 0 10 L 0 0 L 10 -5 L 10 5 Z" fill="url(#grad3)" opacity="0.8" />
+      </g>
+      
+      {/* Plus Signs Between Cubes - Representing Accumulation */}
+      <g opacity="0.9">
+        <path d="M 52 50 L 56 50 M 54 48 L 54 52" stroke="white" strokeWidth="2" strokeLinecap="round" />
+        <path d="M 65 38 L 69 38 M 67 36 L 67 40" stroke="white" strokeWidth="2" strokeLinecap="round" />
+      </g>
+      
+      {/* Rising Arrow Path */}
       <path
-        d="M 20 65 L 35 55 L 50 45 L 65 30 L 80 25"
-        stroke="url(#arrowGradient)"
-        strokeWidth="4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        fill="none"
-      />
-      
-      {/* Data Points */}
-      <circle cx="35" cy="55" r="3" fill="white" opacity="0.8" />
-      <circle cx="50" cy="45" r="3" fill="white" opacity="0.8" />
-      <circle cx="65" cy="30" r="3" fill="white" opacity="0.8" />
-      
-      {/* Arrow Up */}
-      <path
-        d="M 80 25 L 75 30 M 80 25 L 80 32"
+        d="M 15 70 Q 35 65, 50 52 T 75 30"
         stroke="white"
-        strokeWidth="4"
+        strokeWidth="2.5"
+        strokeDasharray="4 3"
         strokeLinecap="round"
+        fill="none"
+        opacity="0.6"
       />
       
-      {/* Euro Symbol */}
-      <text
-        x="25"
-        y="78"
-        fill="white"
-        fontSize="20"
-        fontWeight="bold"
-        fontFamily="Arial, sans-serif"
-      >
-        €
-      </text>
+      {/* Arrow Head */}
+      <path
+        d="M 75 30 L 70 33 M 75 30 L 73 36"
+        stroke="white"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        opacity="0.8"
+      />
       
-      {/* Percentage Symbol */}
-      <text
-        x="67"
-        y="72"
-        fill="white"
-        fontSize="16"
-        fontWeight="bold"
-        fontFamily="Arial, sans-serif"
-      >
-        %
-      </text>
+      {/* Percentage Symbol - Stylized */}
+      <g transform="translate(78, 18)">
+        <circle cx="0" cy="0" r="2.5" fill="white" opacity="0.9" />
+        <line x1="2" y1="2" x2="8" y2="14" stroke="white" strokeWidth="2" strokeLinecap="round" opacity="0.9" />
+        <circle cx="10" cy="16" r="2.5" fill="white" opacity="0.9" />
+      </g>
     </svg>
   );
 };
