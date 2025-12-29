@@ -538,10 +538,10 @@ function App() {
           />
           <Button 
             onClick={savePlan} 
-            className="w-full bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 hover:from-emerald-600 hover:via-teal-600 hover:to-cyan-600 text-white rounded-xl h-12 shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-semibold"
+            className="w-full bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 hover:from-emerald-600 hover:via-teal-600 hover:to-cyan-600 text-white rounded-xl h-14 shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-bold text-lg"
             data-testid="save-plan-btn"
           >
-            <Sparkles className="h-4 w-4 mr-2" />
+            <Sparkles className="h-6 w-6 mr-2" />
             {t('save')}
           </Button>
         </div>
