@@ -519,8 +519,7 @@ function App() {
               </ScrollArea>
               <Button
                 onClick={addOneTimeInvestment}
-                variant="outline"
-                className="w-full mt-4 border-2 border-purple-300 text-purple-700 hover:bg-purple-50 hover:border-purple-400 rounded-xl h-14 shadow-sm hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 text-base font-semibold"
+                className="w-full mt-4 bg-gradient-to-br from-purple-500 to-pink-600 hover:from-purple-600 hover:to-pink-700 text-white rounded-2xl h-20 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 text-lg font-bold"
                 data-testid="add-one-time-btn"
               >
                 <Plus className="h-6 w-6 mr-2" />
