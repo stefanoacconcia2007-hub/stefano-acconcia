@@ -341,6 +341,10 @@ function App() {
             <ResponsiveContainer width="100%" height={400}>
               <AreaChart data={chartData}>
                 <defs>
+                  <linearGradient id="colorInvested" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#6b7280" stopOpacity={0.2}/>
+                    <stop offset="95%" stopColor="#6b7280" stopOpacity={0.05}/>
+                  </linearGradient>
                   <linearGradient id="colorAccumulated" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#10b981" stopOpacity={0.3}/>
                     <stop offset="95%" stopColor="#10b981" stopOpacity={0.05}/>
@@ -367,6 +371,15 @@ function App() {
                     boxShadow: '0 8px 24px rgba(0,0,0,0.12)'
                   }}
                   labelStyle={{ color: '#1e293b', fontWeight: 600 }}
+                />
+                <Legend />
+                <Area
+                  type="monotone"
+                  dataKey="invested"
+                  stroke="#6b7280"
+                  strokeWidth={2.5}
+                  fill="url(#colorInvested)"
+                  name={t('invested')}
                 />
                 <Area
                   type="monotone"
