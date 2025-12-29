@@ -219,8 +219,8 @@ function App() {
         {/* Header with gradient */}
         <div className="flex justify-between items-center mb-12">
           <div className="flex items-center gap-3">
-            <div className="p-3 bg-gradient-to-br from-emerald-400 to-teal-500 rounded-2xl shadow-lg animate-bounce-subtle">
-              <Sparkles className="h-6 w-6 text-white" />
+            <div className="p-2 bg-gradient-to-br from-emerald-400 to-teal-500 rounded-2xl shadow-lg animate-bounce-subtle">
+              <ModulPACLogo className="h-10 w-10" />
             </div>
             <h1 className="text-4xl font-bold bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 bg-clip-text text-transparent" data-testid="app-title">
               {t('appTitle')}
