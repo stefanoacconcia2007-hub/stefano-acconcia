@@ -193,6 +193,7 @@ function App() {
     }
 
     const totalInterest = totalAccumulated - totalInvested;
+    const capitalGainPercent = totalInvested > 0 ? ((totalInterest / totalInvested) * 100).toFixed(2) : '0.00';
 
     return {
       chartData: data,
@@ -201,6 +202,7 @@ function App() {
         totalInterest: totalInterest.toFixed(2),
         finalCapital: totalAccumulated.toFixed(2),
         totalMonths: totalMonths,
+        capitalGainPercent: capitalGainPercent,
       },
     };
   }, [periods, oneTimeInvestments, initialCapital]);
