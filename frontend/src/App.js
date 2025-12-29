@@ -10,6 +10,7 @@ import {
   ResponsiveContainer,
   Area,
   AreaChart,
+  Legend,
 } from 'recharts';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
