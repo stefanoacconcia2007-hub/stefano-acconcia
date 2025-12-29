@@ -321,6 +321,7 @@ function App() {
               </div>
               <p className="text-xs uppercase tracking-wide text-purple-100 font-medium mb-2">{t('interestEarned')}</p>
               <p className="text-3xl font-bold text-white">€{summary.totalInterest}</p>
+              <p className="text-sm font-semibold text-purple-100 mt-2">+{summary.capitalGainPercent}%</p>
             </CardContent>
           </Card>
 
