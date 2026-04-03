@@ -202,59 +202,24 @@ export const featuredDishes = [
 export const reviews = [
   {
     id: 1,
-    author: "Marco R.",
+    author: "Cliente Google",
     rating: 5,
-    text: "Arrosticini spettacolari! Ambiente rustico e accogliente, personale gentilissimo. Ci tornerò sicuramente.",
-    date: "2 settimane fa"
+    text: "Locale molto rustico e carino, pizze buonissime, arrosticini buoni e carne morbida come un burro. Personale gentilissimo, ambiente curato. Molto soddisfatta, tornerò volentieri.",
+    date: ""
   },
   {
     id: 2,
-    author: "Giulia P.",
-    rating: 5,
-    text: "La tagliata di Angus era perfetta, cotta al punto giusto. Ottimo rapporto qualità-prezzo.",
-    date: "1 mese fa"
+    author: "Cliente Google",
+    rating: 4,
+    text: "A volte i grandi locali come L'osteria di frate Tac si perdono in un bicchiere d'acqua. Arrosticini paradisiaci ma serviti sul tavolo non apparecchiato nemmeno di una tovaglietta di carta. Tavoli puliti con una certa approssimazione dove devi posare pane e posate. Peccato... davvero peccato. Spero che il titolare provveda a questa grave mancanza. Per il resto cibo eccellente.",
+    date: ""
   },
   {
     id: 3,
-    author: "Francesco L.",
-    rating: 4,
-    text: "Pizza buonissima e croccante. Un po' di attesa ma ne vale assolutamente la pena.",
-    date: "3 settimane fa"
-  },
-  {
-    id: 4,
-    author: "Anna M.",
+    author: "Cliente Google",
     rating: 5,
-    text: "Locale caratteristico con ottima carne. Gli antipasti misti sono da provare assolutamente!",
-    date: "1 settimana fa"
-  },
-  {
-    id: 5,
-    author: "Roberto C.",
-    rating: 4,
-    text: "Ottima braceria, carne di qualità superiore. Consiglio la costata!",
-    date: "2 mesi fa"
-  },
-  {
-    id: 6,
-    author: "Valentina S.",
-    rating: 5,
-    text: "Il tagliere Frate Tac è incredibile! Porzioni abbondanti e prodotti freschi.",
-    date: "1 mese fa"
-  },
-  {
-    id: 7,
-    author: "Luca D.",
-    rating: 4,
-    text: "Birre artigianali ottime e atmosfera conviviale. Perfetto per una serata tra amici.",
-    date: "3 settimane fa"
-  },
-  {
-    id: 8,
-    author: "Sara B.",
-    rating: 5,
-    text: "Finalmente un posto dove si mangia vera cucina abruzzese. Gli arrosticini sono i migliori di Pescara!",
-    date: "2 settimane fa"
+    text: "Locale curato e ben gestito la pizza che ho preso alici pistacchio e burrata veramente gustosa impasto leggero asciutto e ben lievitato, arrosticini morbidissimi magri grandi gustosi veramente ottimi.",
+    date: ""
   }
 ];
 
