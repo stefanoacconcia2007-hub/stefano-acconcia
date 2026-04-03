@@ -1,0 +1,102 @@
+{
+  "theme": "Light",
+  "archetype": "1_Organic_Earthy",
+  "brand_name": "L'Osteria di Frate Tac",
+  "domain": "Restaurant / Braceria / Pizzeria / Arrosticini",
+  "seo_keywords": "ristorante italiano Pescara",
+  "colors": {
+    "background": "#FDFBF7",
+    "surface": "#F4EFE6",
+    "surface_glass": "bg-[#FDFBF7]/80 backdrop-blur-xl border-b border-[#E8E1D5]",
+    "primary": "#C84B31",
+    "primary_hover": "#A63C26",
+    "text_main": "#1C1A17",
+    "text_muted": "#5C574F",
+    "accent_gold": "#E5A93D",
+    "accent_olive": "#4A5D23",
+    "border": "#E8E1D5",
+    "footer_bg": "#1C1A17",
+    "footer_text": "#FDFBF7"
+  },
+  "typography": {
+    "heading_font": "Cormorant Garamond",
+    "heading_fallback": "serif",
+    "body_font": "Work Sans",
+    "body_fallback": "sans-serif",
+    "hierarchy": {
+      "h1": "text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight",
+      "h2": "text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight",
+      "h3": "text-2xl sm:text-3xl font-medium",
+      "h4": "text-xl font-medium",
+      "body": "text-base leading-relaxed",
+      "small_label": "text-xs uppercase tracking-[0.2em] font-semibold"
+    }
+  },
+  "layout_spacing": {
+    "section_padding": "py-20 md:py-32",
+    "container_max_width": "max-w-7xl mx-auto px-6 md:px-12",
+    "bento_gap": "gap-6 md:gap-8",
+    "card_padding": "p-8 md:p-12"
+  },
+  "surfaces_and_borders": {
+    "card_style": "bg-[#FDFBF7] border border-[#E8E1D5] rounded-xl",
+    "image_radius": "rounded-2xl",
+    "button_radius": "rounded-full",
+    "shadow_subtle": "shadow-[0_8px_30px_rgb(28,26,23,0.04)]"
+  },
+  "motion_and_interactions": {
+    "hover_lift": "hover:-translate-y-1 transition-transform duration-300 ease-out",
+    "hover_image_scale": "hover:scale-105 transition-transform duration-700 ease-out",
+    "button_hover": "hover:bg-[#A63C26] transition-colors duration-200"
+  },
+  "image_urls": {
+    "hero_bg": {
+      "url": "https://images.unsplash.com/photo-1698750397798-bd69f455cf9c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHwxfHxncmlsbGVkJTIwc3RlYWslMjBtZWF0JTIwZmlyZSUyMHJ1c3RpY3xlbnwwfHx8fDE3NzUyNDQ3NTR8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Dark, moody shot of steak/meat cooking over fire. Perfect for Braceria vibe.",
+      "usage": "Homepage Hero Background"
+    },
+    "menu_pizza": {
+      "url": "https://images.pexels.com/photos/29609013/pexels-photo-29609013.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Close-up of Neapolitan pizza Margherita.",
+      "usage": "Menu preview section (Pizza)"
+    },
+    "menu_meat": {
+      "url": "https://images.unsplash.com/photo-1720945977615-5f4b56ea21f7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwzfHxtZWF0JTIwc2tld2VycyUyMGZpcmV8ZW58MHx8fHwxNzc1MjQ0Nzc2fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Skewers of food cooking on a grill.",
+      "usage": "Menu preview section (Arrosticini/Meat)"
+    },
+    "menu_dessert": {
+      "url": "https://images.pexels.com/photos/6147818/pexels-photo-6147818.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Tiramisu on a plate.",
+      "usage": "Menu preview section (Dolci)"
+    },
+    "restaurant_interior": {
+      "url": "https://images.unsplash.com/photo-1603486233859-c00303ec9792?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwzfHxpdGFsaWFuJTIwcmVzdGF1cmFudCUyMGludGVyaW9yJTIwcnVzdGljJTIwd2FybXxlbnwwfHx8fDE3NzUyNDQ3NTR8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Warm rustic wooden table setup inside restaurant.",
+      "usage": "Why Choose Us / About snippet background or side image"
+    }
+  },
+  "components_strategy": {
+    "header": "Sticky nav using Crystal Glassmorphism. Must have logo/name, 3 links, and 'Chiama' button. Mobile menu is a full-screen warm overlay.",
+    "hero": "Full height. Dark overlay (bg-black/40 to bg-black/60) over hero_bg to ensure text readability. H1 in Cormorant Garamond. Show gold stars (lucide-react icons) for 4.1 rating (1700 recensioni). CTAs: Chiama Ora, Indicazioni.",
+    "quick_info_bar": "Horizontal bar directly below hero. Contains Address, Hours, Phone with Lucide icons (MapPin, Clock, Phone).",
+    "menu_grid": "Bento-style layout for homepage menu preview. 3-4 dishes with photos (pizza, meat, dessert). 'Vedi il Menù Completo' button.",
+    "menu_page_layout": "Sidebar navigation for categories on desktop, sticky horizontal scroll on mobile. Right side scrollable list of items. Categories to include: Antipasti, Contorni, Crudi di Carne, Hamburger, Arrosti, Tagliate, Arrosticini, Pizze, Calzoni, Pizze del Frate, Dolci, Bevande, Birre.",
+    "reviews_section": "Masonry or horizontal scroll of static review cards. Emphasize 4.1 rating out of 1.7K. Use quotes, author names, and clean typography.",
+    "contact_page": "Map integration (use standard iframe map or a placeholder div), Full Address, click-to-call Phone, Hours, and prominent Call/Directions buttons.",
+    "footer": "Dark background (bg-[#1C1A17]) with light text. Restaurant name, address, phone, quick links, social media (Instagram, Facebook).",
+    "mobile_sticky_cta": "A fixed bottom bar on mobile (z-50) containing 'Chiama' and 'Indicazioni' buttons for immediate conversion. Essential."
+  },
+  "icons": "lucide-react",
+  "testing_attributes": "All interactive elements (buttons, links, form inputs) MUST include a data-testid attribute (e.g., data-testid='hero-call-button', data-testid='nav-menu-link').",
+  "instructions_to_main_agent": [
+    "Install 'lucide-react' for icons.",
+    "Use Google Fonts for 'Cormorant Garamond' and 'Work Sans'. Inject them in index.html.",
+    "Implement the pages using standard React components and Tailwind CSS.",
+    "Use 'react-router-dom' to handle routing between Homepage, Menu, Reviews, and Contact.",
+    "Ensure the hero image has sufficient dark overlay so white text has >4.5:1 contrast.",
+    "Follow the earthy, organic archetype. Avoid neon or standard generic tech blue.",
+    "Implement the mobile sticky CTA as requested (fixed bottom bar on small screens).",
+    "Add SEO meta tags optimized for 'ristorante italiano Pescara'."
+  ]
+}
