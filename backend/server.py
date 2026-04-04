@@ -65,6 +65,24 @@ class ReservationUpdate(BaseModel):
     status: Optional[str] = None
     notes: Optional[str] = None
 
+
+# Blocked Slots Models
+class BlockedSlotCreate(BaseModel):
+    date: str  # Format: YYYY-MM-DD
+    time: str  # Format: HH:MM
+    reason: Optional[str] = None
+
+
+class BlockedSlot(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    date: str
+    time: str
+    reason: Optional[str] = None
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+
 class StatusCheckCreate(BaseModel):
     client_name: str
 
@@ -142,6 +160,13 @@ async def check_availability(date: str):
         {"_id": 0, "time": 1, "guests": 1}
     ).to_list(100)
     
+    # Get blocked slots for this date
+    blocked_slots = await db.blocked_slots.find(
+        {"date": date},
+        {"_id": 0, "time": 1}
+    ).to_list(100)
+    blocked_times = {slot["time"] for slot in blocked_slots}
+    
     # Restaurant capacity per time slot (e.g., max 30 guests per slot)
     MAX_GUESTS_PER_SLOT = 30
     
@@ -161,12 +186,14 @@ async def check_availability(date: str):
     
     availability = []
     for slot in all_slots:
+        is_blocked = slot in blocked_times
         current_guests = slot_counts.get(slot, 0)
         remaining = MAX_GUESTS_PER_SLOT - current_guests
         availability.append({
             "time": slot,
-            "available": remaining > 0,
-            "remaining_capacity": max(0, remaining)
+            "available": not is_blocked and remaining > 0,
+            "remaining_capacity": 0 if is_blocked else max(0, remaining),
+            "blocked": is_blocked
         })
     
     return {"date": date, "slots": availability}
@@ -217,6 +244,70 @@ async def delete_reservation(reservation_id: str):
         raise HTTPException(status_code=404, detail="Prenotazione non trovata")
     
     return {"message": "Prenotazione eliminata"}
+
+
+# Blocked Slots Endpoints
+@api_router.post("/blocked-slots", response_model=BlockedSlot)
+async def create_blocked_slot(slot_data: BlockedSlotCreate):
+    """Block a time slot for a specific date"""
+    # Validate date format
+    try:
+        datetime.strptime(slot_data.date, "%Y-%m-%d")
+    except ValueError:
+        raise HTTPException(status_code=422, detail="Formato data non valido. Usa YYYY-MM-DD")
+    
+    # Check if already blocked
+    existing = await db.blocked_slots.find_one({
+        "date": slot_data.date,
+        "time": slot_data.time
+    })
+    if existing:
+        raise HTTPException(status_code=400, detail="Questo orario è già bloccato")
+    
+    blocked_slot = BlockedSlot(**slot_data.model_dump())
+    doc = blocked_slot.model_dump()
+    doc['created_at'] = doc['created_at'].isoformat()
+    
+    await db.blocked_slots.insert_one(doc)
+    return blocked_slot
+
+
+@api_router.get("/blocked-slots", response_model=List[BlockedSlot])
+async def get_blocked_slots(date: Optional[str] = None):
+    """Get all blocked slots, optionally filtered by date"""
+    query = {}
+    if date:
+        query["date"] = date
+    
+    slots = await db.blocked_slots.find(query, {"_id": 0}).sort("date", 1).to_list(1000)
+    
+    for slot in slots:
+        if isinstance(slot.get('created_at'), str):
+            slot['created_at'] = datetime.fromisoformat(slot['created_at'])
+    
+    return slots
+
+
+@api_router.delete("/blocked-slots/{slot_id}")
+async def delete_blocked_slot(slot_id: str):
+    """Unblock a time slot"""
+    result = await db.blocked_slots.delete_one({"id": slot_id})
+    
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Slot bloccato non trovato")
+    
+    return {"message": "Slot sbloccato"}
+
+
+@api_router.delete("/blocked-slots/by-date-time")
+async def delete_blocked_slot_by_datetime(date: str, time: str):
+    """Unblock a time slot by date and time"""
+    result = await db.blocked_slots.delete_one({"date": date, "time": time})
+    
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Slot bloccato non trovato")
+    
+    return {"message": "Slot sbloccato"}
 
 
 # Include the router in the main app
