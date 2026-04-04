@@ -85,7 +85,7 @@ COMPONENTI GLOBALI:
 - SEO per "[PAROLE CHIAVE LOCALI: es. ristorante pizzeria Pescara]"
 
 MENU/LISTINO COMPLETO:
-[INCOLLA QUI TUTTO IL MENU CON CATEGORIE, NOMI, DESCRIZIONI E PREZZI]
+[ALLEGA FOTO O PDF DEL MENU - Estraggo automaticamente nomi, descrizioni, prezzi e categorie]
 
 ---
 
