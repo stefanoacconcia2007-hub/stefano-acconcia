@@ -6,6 +6,8 @@ import HomePage from "./pages/HomePage";
 import MenuPage from "./pages/MenuPage";
 import ReviewsPage from "./pages/ReviewsPage";
 import ContactPage from "./pages/ContactPage";
+import ReservationPage from "./pages/ReservationPage";
+import AdminReservationsPage from "./pages/AdminReservationsPage";
 import "./App.css";
 
 function App() {
@@ -18,6 +20,8 @@ function App() {
           <Route path="/menu" element={<MenuPage />} />
           <Route path="/recensioni" element={<ReviewsPage />} />
           <Route path="/contatti" element={<ContactPage />} />
+          <Route path="/prenota" element={<ReservationPage />} />
+          <Route path="/admin/prenotazioni" element={<AdminReservationsPage />} />
         </Routes>
         <Footer />
         <MobileCTA />

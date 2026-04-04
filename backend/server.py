@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, HTTPException
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -6,9 +6,9 @@ import os
 import logging
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
-from typing import List
+from typing import List, Optional
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timezone, date
 
 
 ROOT_DIR = Path(__file__).parent
@@ -28,11 +28,42 @@ api_router = APIRouter(prefix="/api")
 
 # Define Models
 class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
+    model_config = ConfigDict(extra="ignore")
     
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     client_name: str
     timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+
+# Reservation Models
+class ReservationCreate(BaseModel):
+    name: str
+    phone: str
+    email: Optional[str] = None
+    date: str  # Format: YYYY-MM-DD
+    time: str  # Format: HH:MM
+    guests: int
+    notes: Optional[str] = None
+
+
+class Reservation(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    phone: str
+    email: Optional[str] = None
+    date: str
+    time: str
+    guests: int
+    notes: Optional[str] = None
+    status: str = "pending"  # pending, confirmed, cancelled
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+
+class ReservationUpdate(BaseModel):
+    status: Optional[str] = None
+    notes: Optional[str] = None
 
 class StatusCheckCreate(BaseModel):
     client_name: str
@@ -65,6 +96,122 @@ async def get_status_checks():
             check['timestamp'] = datetime.fromisoformat(check['timestamp'])
     
     return status_checks
+
+
+# Reservation Endpoints
+@api_router.post("/reservations", response_model=Reservation)
+async def create_reservation(reservation_data: ReservationCreate):
+    """Create a new reservation"""
+    reservation = Reservation(**reservation_data.model_dump())
+    doc = reservation.model_dump()
+    doc['created_at'] = doc['created_at'].isoformat()
+    
+    await db.reservations.insert_one(doc)
+    return reservation
+
+
+@api_router.get("/reservations", response_model=List[Reservation])
+async def get_reservations(date: Optional[str] = None, status: Optional[str] = None):
+    """Get all reservations, optionally filtered by date or status"""
+    query = {}
+    if date:
+        query["date"] = date
+    if status:
+        query["status"] = status
+    
+    reservations = await db.reservations.find(query, {"_id": 0}).sort("date", 1).to_list(1000)
+    
+    for res in reservations:
+        if isinstance(res.get('created_at'), str):
+            res['created_at'] = datetime.fromisoformat(res['created_at'])
+    
+    return reservations
+
+
+@api_router.get("/reservations/availability")
+async def check_availability(date: str):
+    """Check availability for a specific date and return booked time slots"""
+    reservations = await db.reservations.find(
+        {"date": date, "status": {"$ne": "cancelled"}},
+        {"_id": 0, "time": 1, "guests": 1}
+    ).to_list(100)
+    
+    # Restaurant capacity per time slot (e.g., max 30 guests per slot)
+    MAX_GUESTS_PER_SLOT = 30
+    
+    # Count guests per time slot
+    slot_counts = {}
+    for res in reservations:
+        time = res["time"]
+        slot_counts[time] = slot_counts.get(time, 0) + res["guests"]
+    
+    # Available time slots based on restaurant hours
+    # Tuesday-Sunday: 16:00-00:00, Monday: 19:30-00:00
+    all_slots = [
+        "16:00", "16:30", "17:00", "17:30", "18:00", "18:30",
+        "19:00", "19:30", "20:00", "20:30", "21:00", "21:30",
+        "22:00", "22:30", "23:00", "23:30"
+    ]
+    
+    availability = []
+    for slot in all_slots:
+        current_guests = slot_counts.get(slot, 0)
+        remaining = MAX_GUESTS_PER_SLOT - current_guests
+        availability.append({
+            "time": slot,
+            "available": remaining > 0,
+            "remaining_capacity": max(0, remaining)
+        })
+    
+    return {"date": date, "slots": availability}
+
+
+@api_router.get("/reservations/{reservation_id}", response_model=Reservation)
+async def get_reservation(reservation_id: str):
+    """Get a specific reservation by ID"""
+    reservation = await db.reservations.find_one({"id": reservation_id}, {"_id": 0})
+    if not reservation:
+        raise HTTPException(status_code=404, detail="Prenotazione non trovata")
+    
+    if isinstance(reservation.get('created_at'), str):
+        reservation['created_at'] = datetime.fromisoformat(reservation['created_at'])
+    
+    return reservation
+
+
+@api_router.patch("/reservations/{reservation_id}", response_model=Reservation)
+async def update_reservation(reservation_id: str, update_data: ReservationUpdate):
+    """Update a reservation (status, notes)"""
+    update_dict = {k: v for k, v in update_data.model_dump().items() if v is not None}
+    
+    if not update_dict:
+        raise HTTPException(status_code=400, detail="Nessun dato da aggiornare")
+    
+    result = await db.reservations.update_one(
+        {"id": reservation_id},
+        {"$set": update_dict}
+    )
+    
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Prenotazione non trovata")
+    
+    reservation = await db.reservations.find_one({"id": reservation_id}, {"_id": 0})
+    if isinstance(reservation.get('created_at'), str):
+        reservation['created_at'] = datetime.fromisoformat(reservation['created_at'])
+    
+    return reservation
+
+
+@api_router.delete("/reservations/{reservation_id}")
+async def delete_reservation(reservation_id: str):
+    """Delete a reservation"""
+    result = await db.reservations.delete_one({"id": reservation_id})
+    
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Prenotazione non trovata")
+    
+    return {"message": "Prenotazione eliminata"}
+
 
 # Include the router in the main app
 app.include_router(api_router)

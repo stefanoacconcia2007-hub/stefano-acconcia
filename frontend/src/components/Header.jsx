@@ -10,6 +10,7 @@ const Header = () => {
   const navLinks = [
     { path: '/', label: 'Home' },
     { path: '/menu', label: 'Menù' },
+    { path: '/prenota', label: 'Prenota' },
     { path: '/recensioni', label: 'Recensioni' },
     { path: '/contatti', label: 'Contatti' }
   ];
