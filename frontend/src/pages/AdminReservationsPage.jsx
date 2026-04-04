@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Calendar, Clock, Users, Phone, CheckCircle, XCircle, AlertCircle, Trash2, Lock, Unlock, Plus, User } from 'lucide-react';
+import { Calendar, Clock, Users, Phone, CheckCircle, XCircle, AlertCircle, Trash2, Lock, Unlock, Plus, User, KeyRound } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Textarea } from '../components/ui/textarea';
@@ -10,7 +10,14 @@ import axios from 'axios';
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
+// Password per accedere all'area gestionale
+const ADMIN_PASSWORD = "fratetac2024";
+
 const AdminReservationsPage = () => {
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [passwordInput, setPasswordInput] = useState('');
+  const [passwordError, setPasswordError] = useState(false);
+  
   const [reservations, setReservations] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState('all');
@@ -34,9 +41,35 @@ const AdminReservationsPage = () => {
   });
   const [submittingManual, setSubmittingManual] = useState(false);
 
+  // Check if already authenticated (from localStorage)
   useEffect(() => {
-    fetchReservations();
-  }, [filter, dateFilter]);
+    const savedAuth = localStorage.getItem('fratetac_admin_auth');
+    if (savedAuth === 'true') {
+      setIsAuthenticated(true);
+    }
+  }, []);
+
+  const handlePasswordSubmit = (e) => {
+    e.preventDefault();
+    if (passwordInput === ADMIN_PASSWORD) {
+      setIsAuthenticated(true);
+      localStorage.setItem('fratetac_admin_auth', 'true');
+      setPasswordError(false);
+    } else {
+      setPasswordError(true);
+    }
+  };
+
+  const handleLogout = () => {
+    setIsAuthenticated(false);
+    localStorage.removeItem('fratetac_admin_auth');
+  };
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      fetchReservations();
+    }
+  }, [filter, dateFilter, isAuthenticated]);
 
   useEffect(() => {
     if (selectedBlockDate) {
@@ -217,12 +250,63 @@ const AdminReservationsPage = () => {
 
   return (
     <main className="pt-16 md:pt-20 pb-20 md:pb-0 min-h-screen bg-[#FDFBF7]" data-testid="admin-reservations-page">
+      
+      {/* Password Gate */}
+      {!isAuthenticated ? (
+        <div className="min-h-[80vh] flex items-center justify-center px-6">
+          <div className="bg-[#F4EFE6] border border-[#E8E1D5] rounded-2xl p-8 md:p-12 max-w-md w-full text-center">
+            <div className="w-16 h-16 rounded-full bg-[#C84B31]/10 flex items-center justify-center mx-auto mb-6">
+              <KeyRound className="w-8 h-8 text-[#C84B31]" />
+            </div>
+            <h1 className="font-['Cormorant_Garamond'] text-3xl font-semibold text-[#1C1A17] mb-2">
+              Area Riservata
+            </h1>
+            <p className="text-[#5C574F] mb-8">
+              Inserisci la password per accedere al gestionale
+            </p>
+            
+            <form onSubmit={handlePasswordSubmit} className="space-y-4">
+              <Input
+                type="password"
+                value={passwordInput}
+                onChange={(e) => {
+                  setPasswordInput(e.target.value);
+                  setPasswordError(false);
+                }}
+                placeholder="Password"
+                className={`bg-[#FDFBF7] border-[#E8E1D5] text-center text-lg py-6 ${
+                  passwordError ? 'border-red-500' : ''
+                }`}
+                data-testid="admin-password-input"
+              />
+              {passwordError && (
+                <p className="text-red-500 text-sm">Password errata</p>
+              )}
+              <Button
+                type="submit"
+                className="w-full bg-[#C84B31] hover:bg-[#A63C26] py-6"
+                data-testid="admin-login-button"
+              >
+                Accedi
+              </Button>
+            </form>
+          </div>
+        </div>
+      ) : (
+        <>
       <section className="bg-[#F4EFE6] border-b border-[#E8E1D5] py-12 md:py-16">
         <div className="max-w-7xl mx-auto px-6 md:px-12 text-center">
           <p className="text-xs uppercase tracking-[0.2em] text-[#C84B31] font-semibold mb-4">Gestione</p>
           <h1 className="font-['Cormorant_Garamond'] text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#1C1A17]">
             Prenotazioni
           </h1>
+          <button
+            onClick={handleLogout}
+            className="mt-4 text-sm text-[#5C574F] hover:text-[#C84B31] underline"
+            data-testid="admin-logout-button"
+          >
+            Esci dall'area riservata
+          </button>
         </div>
       </section>
 
@@ -544,6 +628,8 @@ const AdminReservationsPage = () => {
           </TabsContent>
         </Tabs>
       </div>
+        </>
+      )}
     </main>
   );
 };
