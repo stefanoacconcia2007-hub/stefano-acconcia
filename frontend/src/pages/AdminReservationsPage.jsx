@@ -230,7 +230,7 @@ const AdminReservationsPage = () => {
         <Tabs defaultValue="reservations" className="w-full">
           <TabsList className="grid w-full max-w-2xl grid-cols-3 mb-8">
             <TabsTrigger value="reservations" data-testid="tab-reservations">Prenotazioni</TabsTrigger>
-            <TabsTrigger value="manual" data-testid="tab-manual">+ Nuova (Tel)</TabsTrigger>
+            <TabsTrigger value="manual" data-testid="tab-manual">+ Nuova</TabsTrigger>
             <TabsTrigger value="block-slots" data-testid="tab-block-slots">Blocca Orari</TabsTrigger>
           </TabsList>
 
