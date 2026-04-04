@@ -131,6 +131,12 @@ async def get_reservations(date: Optional[str] = None, status: Optional[str] = N
 @api_router.get("/reservations/availability")
 async def check_availability(date: str):
     """Check availability for a specific date and return booked time slots"""
+    # Validate date format
+    try:
+        datetime.strptime(date, "%Y-%m-%d")
+    except ValueError:
+        raise HTTPException(status_code=422, detail="Formato data non valido. Usa YYYY-MM-DD")
+    
     reservations = await db.reservations.find(
         {"date": date, "status": {"$ne": "cancelled"}},
         {"_id": 0, "time": 1, "guests": 1}
