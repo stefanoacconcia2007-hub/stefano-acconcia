@@ -87,6 +87,9 @@ COMPONENTI GLOBALI:
 MENU/LISTINO COMPLETO:
 [ALLEGA FOTO O PDF DEL MENU - Estraggo automaticamente nomi, descrizioni, prezzi e categorie]
 
+IMMAGINI DEL LOCALE (opzionale ma consigliato):
+[ALLEGA: foto interno, esterno, piatti, team, logo - Le uso al posto delle immagini stock]
+
 ---
 
 # FINE PROMPT
