@@ -21,7 +21,7 @@ function App() {
           <Route path="/recensioni" element={<ReviewsPage />} />
           <Route path="/contatti" element={<ContactPage />} />
           <Route path="/prenota" element={<ReservationPage />} />
-          <Route path="/admin/prenotazioni" element={<AdminReservationsPage />} />
+          <Route path="/gestione" element={<AdminReservationsPage />} />
         </Routes>
         <Footer />
         <MobileCTA />
