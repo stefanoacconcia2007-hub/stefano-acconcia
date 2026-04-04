@@ -1,0 +1,92 @@
+# PROMPT PRONTO ALL'USO
+
+Copia tutto il testo qui sotto e sostituisci solo le parti tra [PARENTESI QUADRE]:
+
+---
+
+Crea un sito web per [TIPO ATTIVITÀ: es. ristorante/pizzeria/hotel/salone] chiamato "[NOME ATTIVITÀ]" con sottotitolo "[SOTTOTITOLO: es. Braceria · Pizzeria · Arrosticini]".
+
+INFORMAZIONI:
+- Indirizzo: [INDIRIZZO COMPLETO]
+- Telefono: [NUMERO]
+- Orari: [ORARI PER OGNI GIORNO]
+- Instagram: [LINK]
+- Facebook: [LINK]
+- Valutazione: [STELLE] stelle su [NUMERO] recensioni Google
+
+STILE: [rustico/elegante/moderno/minimalista]
+
+STRUTTURA SITO:
+
+1. HOMEPAGE con:
+- Hero grande con foto e nome
+- Stelle e numero recensioni
+- Pulsanti "Chiama" e "Indicazioni" 
+- Info rapide (indirizzo, orari, telefono)
+- Sezione "Perché sceglierci" con 3 punti di forza
+- Anteprima 4 prodotti/piatti principali con foto e prezzo
+- Anteprima 3 recensioni
+- CTA finale
+
+2. PAGINA MENU/SERVIZI con:
+- Categorie: [ELENCO CATEGORIE]
+- Navigazione sticky per saltare tra categorie
+- Per ogni voce: nome, descrizione, prezzo
+
+3. PAGINA RECENSIONI con:
+- Media voti grande
+- Grafico distribuzione stelle
+- Recensioni da mostrare:
+[RECENSIONE 1]
+[RECENSIONE 2]
+[RECENSIONE 3]
+
+4. PAGINA CONTATTI con:
+- Tutti i dati di contatto
+- Mappa Google Maps
+- Pulsanti Chiama e Indicazioni
+
+5. PAGINA PRENOTAZIONI (/prenota) con:
+- Calendario per scegliere data
+- Selezione orario in base alla disponibilità
+- Form: nome, telefono, email, numero persone, note
+- Pagina conferma con riepilogo
+- Orari disponibili: [FASCE ORARIE: es. 12:00-15:00 e 19:00-23:00]
+- Capacità per fascia oraria: [NUMERO] persone
+
+6. AREA GESTIONALE RISERVATA (/gestione) con password "[PASSWORD]" che include:
+
+Tab "Prenotazioni":
+- Lista prenotazioni per data
+- Filtri per stato (in attesa/confermate/cancellate)
+- Filtro per data
+- Contatori statistiche
+- Pulsanti conferma/cancella/elimina per ogni prenotazione
+
+Tab "+ Nuova":
+- Form per inserire prenotazioni telefoniche manualmente
+- Selezione data e orario
+- Dati cliente
+
+Tab "Blocca Orari":
+- Calendario per selezionare data
+- Lista orari con pulsante blocca/sblocca
+- Gli orari bloccati non appaiono ai clienti
+
+Tab "Impostazioni":
+- Form cambio password (attuale + nuova + conferma)
+- Password salvata nel database
+
+COMPONENTI GLOBALI:
+- Header con navigazione e pulsante "Chiama"
+- Footer con info, link rapidi e social
+- Barra mobile fissa in basso con "Chiama" e "Indicazioni"
+- Design responsive mobile-first
+- SEO per "[PAROLE CHIAVE LOCALI: es. ristorante pizzeria Pescara]"
+
+MENU/LISTINO COMPLETO:
+[INCOLLA QUI TUTTO IL MENU CON CATEGORIE, NOMI, DESCRIZIONI E PREZZI]
+
+---
+
+# FINE PROMPT
