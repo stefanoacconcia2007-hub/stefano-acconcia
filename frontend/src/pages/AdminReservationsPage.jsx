@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Calendar, Clock, Users, Phone, CheckCircle, XCircle, AlertCircle, Trash2, Lock, Unlock, Plus, User, KeyRound } from 'lucide-react';
+import { Calendar, Clock, Users, Phone, CheckCircle, XCircle, AlertCircle, Trash2, Lock, Unlock, Plus, User, KeyRound, Settings } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Textarea } from '../components/ui/textarea';
@@ -10,13 +10,20 @@ import axios from 'axios';
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
-// Password per accedere all'area gestionale
-const ADMIN_PASSWORD = "fratetac2024";
-
 const AdminReservationsPage = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [passwordInput, setPasswordInput] = useState('');
   const [passwordError, setPasswordError] = useState(false);
+  const [loginLoading, setLoginLoading] = useState(false);
+  
+  // Change password state
+  const [showChangePassword, setShowChangePassword] = useState(false);
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [changePasswordError, setChangePasswordError] = useState('');
+  const [changePasswordSuccess, setChangePasswordSuccess] = useState(false);
+  const [changingPassword, setChangingPassword] = useState(false);
   
   const [reservations, setReservations] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -49,14 +56,53 @@ const AdminReservationsPage = () => {
     }
   }, []);
 
-  const handlePasswordSubmit = (e) => {
+  const handlePasswordSubmit = async (e) => {
     e.preventDefault();
-    if (passwordInput === ADMIN_PASSWORD) {
+    setLoginLoading(true);
+    setPasswordError(false);
+    
+    try {
+      await axios.post(`${API}/admin/verify-password`, { password: passwordInput });
       setIsAuthenticated(true);
       localStorage.setItem('fratetac_admin_auth', 'true');
-      setPasswordError(false);
-    } else {
+    } catch (err) {
       setPasswordError(true);
+    } finally {
+      setLoginLoading(false);
+    }
+  };
+
+  const handleChangePassword = async (e) => {
+    e.preventDefault();
+    setChangePasswordError('');
+    setChangePasswordSuccess(false);
+    
+    if (newPassword !== confirmPassword) {
+      setChangePasswordError('Le password non coincidono');
+      return;
+    }
+    
+    if (newPassword.length < 4) {
+      setChangePasswordError('La password deve avere almeno 4 caratteri');
+      return;
+    }
+    
+    setChangingPassword(true);
+    
+    try {
+      await axios.post(`${API}/admin/change-password`, {
+        current_password: currentPassword,
+        new_password: newPassword
+      });
+      setChangePasswordSuccess(true);
+      setCurrentPassword('');
+      setNewPassword('');
+      setConfirmPassword('');
+      setTimeout(() => setShowChangePassword(false), 2000);
+    } catch (err) {
+      setChangePasswordError(err.response?.data?.detail || 'Errore nel cambio password');
+    } finally {
+      setChangingPassword(false);
     }
   };
 
@@ -284,10 +330,11 @@ const AdminReservationsPage = () => {
               )}
               <Button
                 type="submit"
+                disabled={loginLoading}
                 className="w-full bg-[#C84B31] hover:bg-[#A63C26] py-6"
                 data-testid="admin-login-button"
               >
-                Accedi
+                {loginLoading ? 'Verifica...' : 'Accedi'}
               </Button>
             </form>
           </div>
@@ -312,10 +359,11 @@ const AdminReservationsPage = () => {
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 py-8">
         <Tabs defaultValue="reservations" className="w-full">
-          <TabsList className="grid w-full max-w-2xl grid-cols-3 mb-8">
+          <TabsList className="grid w-full max-w-3xl grid-cols-4 mb-8">
             <TabsTrigger value="reservations" data-testid="tab-reservations">Prenotazioni</TabsTrigger>
             <TabsTrigger value="manual" data-testid="tab-manual">+ Nuova</TabsTrigger>
             <TabsTrigger value="block-slots" data-testid="tab-block-slots">Blocca Orari</TabsTrigger>
+            <TabsTrigger value="settings" data-testid="tab-settings">Impostazioni</TabsTrigger>
           </TabsList>
 
           {/* TAB 1: Reservations List */}
@@ -624,6 +672,77 @@ const AdminReservationsPage = () => {
               <p className="text-sm text-yellow-800">
                 <strong>Nota:</strong> Bloccando un orario, i clienti non potranno prenotare per quell'ora in quella data.
               </p>
+            </div>
+          </TabsContent>
+
+          {/* TAB 4: Settings */}
+          <TabsContent value="settings">
+            <div className="max-w-xl mx-auto">
+              <div className="bg-[#F4EFE6] border border-[#E8E1D5] rounded-2xl p-6 md:p-8">
+                <h3 className="font-['Cormorant_Garamond'] text-2xl font-medium text-[#1C1A17] mb-6 flex items-center gap-2">
+                  <Settings className="w-6 h-6 text-[#C84B31]" />
+                  Impostazioni
+                </h3>
+
+                {/* Change Password Section */}
+                <div className="border-t border-[#E8E1D5] pt-6">
+                  <h4 className="font-medium text-[#1C1A17] mb-4 flex items-center gap-2">
+                    <KeyRound className="w-5 h-5 text-[#C84B31]" />
+                    Cambia Password
+                  </h4>
+                  
+                  <form onSubmit={handleChangePassword} className="space-y-4">
+                    <div>
+                      <label className="text-sm font-medium text-[#1C1A17] mb-2 block">Password attuale</label>
+                      <Input
+                        type="password"
+                        value={currentPassword}
+                        onChange={(e) => setCurrentPassword(e.target.value)}
+                        placeholder="••••••••"
+                        className="bg-[#FDFBF7] border-[#E8E1D5]"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label className="text-sm font-medium text-[#1C1A17] mb-2 block">Nuova password</label>
+                      <Input
+                        type="password"
+                        value={newPassword}
+                        onChange={(e) => setNewPassword(e.target.value)}
+                        placeholder="••••••••"
+                        className="bg-[#FDFBF7] border-[#E8E1D5]"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label className="text-sm font-medium text-[#1C1A17] mb-2 block">Conferma nuova password</label>
+                      <Input
+                        type="password"
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                        placeholder="••••••••"
+                        className="bg-[#FDFBF7] border-[#E8E1D5]"
+                        required
+                      />
+                    </div>
+                    
+                    {changePasswordError && (
+                      <p className="text-red-500 text-sm">{changePasswordError}</p>
+                    )}
+                    {changePasswordSuccess && (
+                      <p className="text-green-600 text-sm">Password cambiata con successo!</p>
+                    )}
+                    
+                    <Button
+                      type="submit"
+                      disabled={changingPassword}
+                      className="w-full bg-[#C84B31] hover:bg-[#A63C26]"
+                    >
+                      {changingPassword ? 'Aggiornamento...' : 'Cambia Password'}
+                    </Button>
+                  </form>
+                </div>
+              </div>
             </div>
           </TabsContent>
         </Tabs>

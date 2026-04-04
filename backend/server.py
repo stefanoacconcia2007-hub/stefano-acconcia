@@ -310,6 +310,48 @@ async def delete_blocked_slot_by_datetime(date: str, time: str):
     return {"message": "Slot sbloccato"}
 
 
+# Admin Password Management
+@api_router.post("/admin/verify-password")
+async def verify_admin_password(data: dict):
+    """Verify admin password"""
+    password = data.get("password", "")
+    
+    # Get stored password or use default
+    settings = await db.admin_settings.find_one({"key": "admin_password"}, {"_id": 0})
+    stored_password = settings["value"] if settings else "fratetac2024"
+    
+    if password == stored_password:
+        return {"success": True}
+    else:
+        raise HTTPException(status_code=401, detail="Password errata")
+
+
+@api_router.post("/admin/change-password")
+async def change_admin_password(data: dict):
+    """Change admin password"""
+    current_password = data.get("current_password", "")
+    new_password = data.get("new_password", "")
+    
+    if not new_password or len(new_password) < 4:
+        raise HTTPException(status_code=400, detail="La nuova password deve avere almeno 4 caratteri")
+    
+    # Get stored password or use default
+    settings = await db.admin_settings.find_one({"key": "admin_password"}, {"_id": 0})
+    stored_password = settings["value"] if settings else "fratetac2024"
+    
+    if current_password != stored_password:
+        raise HTTPException(status_code=401, detail="Password attuale errata")
+    
+    # Update or insert new password
+    await db.admin_settings.update_one(
+        {"key": "admin_password"},
+        {"$set": {"key": "admin_password", "value": new_password}},
+        upsert=True
+    )
+    
+    return {"success": True, "message": "Password aggiornata con successo"}
+
+
 # Include the router in the main app
 app.include_router(api_router)
 
